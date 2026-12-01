@@ -772,7 +772,7 @@ https://scripts.sil.org/OFL
       'use strict';
       const root = document.documentElement;
       const themeButton = document.getElementById('themeToggle');
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
       const applyTheme = (theme) => {
         const light = theme === 'light';
         root.dataset.theme = light ? 'light' : 'dark';
@@ -785,7 +785,7 @@ https://scripts.sil.org/OFL
           if (icon) icon.textContent = light ? '☾' : '☼';
           if (label) label.textContent = light ? 'حالت تاریک' : 'حالت روشن';
         }
-        if (themeMeta) themeMeta.setAttribute('content', light ? '#F5F7FC' : '#080b14');
+        themeMetas.forEach(meta => meta.setAttribute('content', light ? '#F5F7FC' : '#080b14'));
       };
       let savedTheme = 'dark';
       try { savedTheme = localStorage.getItem('logos-theme') === 'light' ? 'light' : 'dark'; } catch (_) {}
