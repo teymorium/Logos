@@ -5,14 +5,14 @@
   "start_url": "/Logos/",
   "scope": "/Logos/",
   "display": "standalone",
-  "background_color": "#050b1b",
-  "theme_color": "#050b1b",
+  "background_color": "#030a22",
+  "theme_color": "#030a22",
   "icons": [
     {
       "src": "/Logos/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
