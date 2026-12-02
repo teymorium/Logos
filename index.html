@@ -814,6 +814,54 @@
     html[data-theme="light"] .ecosystem-card .status { color: #3E506B; }
     html[data-theme="light"] .product-priority .status { color: #80540B; }
 
+  
+    /* Flashlight theme switch: its beam points into the header strip when light mode is on. */
+    .theme-toggle { position: relative; isolation: isolate; overflow: visible; }
+    .theme-toggle-icon {
+      position: relative;
+      overflow: visible;
+      background: transparent !important;
+      color: #9aa8c3;
+      transition: color 260ms ease, filter 260ms ease, transform 260ms ease;
+    }
+    .flashlight-svg { display: block; width: 25px; height: 25px; overflow: visible; }
+    .flashlight-svg path { vector-effect: non-scaling-stroke; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+    .flashlight-lens { fill: #66748f; }
+    .flashlight-body { fill: #263650; }
+    .flashlight-grip, .flashlight-base { fill: none; stroke: #91a0ba !important; }
+    .theme-toggle-icon::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      bottom: 21px;
+      width: 44px;
+      height: 36px;
+      transform: translateX(-50%);
+      clip-path: polygon(43% 100%, 0 0, 100% 0, 57% 100%);
+      background: linear-gradient(to top, rgba(255,218,132,0), rgba(255,218,132,0));
+      opacity: 0;
+      filter: blur(2px);
+      transition: opacity 300ms ease, background 300ms ease;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .theme-toggle-icon {
+      color: #f0b84f;
+      filter: drop-shadow(0 0 5px rgba(255,190,75,.65));
+    }
+    html[data-theme="light"] .flashlight-lens { fill: #ffe4a3; }
+    html[data-theme="light"] .flashlight-body { fill: #52617b; }
+    html[data-theme="light"] .theme-toggle-icon::before {
+      opacity: 1;
+      background: linear-gradient(to top, rgba(255,211,119,.08), rgba(255,211,119,.42));
+    }
+    html[data-theme="light"] .site-header {
+      box-shadow: 0 3px 24px rgba(235,177,73,.12), inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle-icon, .theme-toggle-icon::before { transition: none !important; }
+    }
+
   </style>
   <!--
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -918,7 +966,7 @@ https://scripts.sil.org/OFL
       <div class="header-right">
         <span class="header-index">یادگیری و آموزش</span>
         <span class="menu-hint">کاوش در LOGOS</span>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="فعال‌کردن حالت روشن" aria-pressed="false" title="تغییر پوسته"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">حالت روشن</span></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="فعال‌کردن حالت روشن" aria-pressed="false" title="تغییر پوسته"><span class="theme-toggle-icon" aria-hidden="true"><svg class="flashlight-svg" viewBox="0 0 32 32" focusable="false"><path class="flashlight-lens" d="M11 5.5h10l2 5H9l2-5Z"/><path class="flashlight-body" d="M10 10.5h12l-1.2 15H11.2L10 10.5Z"/><path class="flashlight-grip" d="M12.5 15h7M12.8 18.5h6.4M13.1 22h5.8"/><path class="flashlight-base" d="M11.2 25.5h9.6"/></svg></span><span class="theme-toggle-label">حالت روشن</span></button>
         <button class="menu-toggle" id="menuToggle" type="button" hidden aria-label="باز کردن منو" aria-controls="menuDialog" aria-expanded="false" aria-haspopup="dialog">
           <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
@@ -1057,7 +1105,7 @@ https://scripts.sil.org/OFL
           themeButton.title = light ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن';
           const icon = themeButton.querySelector('.theme-toggle-icon');
           const label = themeButton.querySelector('.theme-toggle-label');
-          if (icon) icon.textContent = light ? '☾' : '☼';
+          if (icon) icon.setAttribute('data-lit', String(light));
           if (label) label.textContent = light ? 'حالت تاریک' : 'حالت روشن';
         }
         themeMetas.forEach(meta => meta.setAttribute('content', light ? '#F5F7FC' : '#080b14'));
