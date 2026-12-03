@@ -30,8 +30,11 @@ jobs:
       - name: Install pinned Lighthouse
         run: npm install --global lighthouse@13.6.0
 
+      - name: Install browser diagnostics
+        run: npm install --prefix /tmp/logos-audit puppeteer-core@24
+
       - name: Create report directory
-        run: mkdir -p reports
+        run: mkdir -p reports reports/layout
 
       - name: Audit mobile performance
         env:
@@ -94,7 +97,12 @@ jobs:
           }
           NODE
 
-      - name: Upload Lighthouse reports
+      - name: Diagnose horizontal overflow and live layout shifts
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: node scripts/diagnose-layout.cjs
+
+      - name: Upload Lighthouse reports and layout captures
         uses: actions/upload-artifact@v4
         with:
           name: logos-lighthouse-reports
