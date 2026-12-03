@@ -1,6 +1,12 @@
 name: LOGOS performance audit
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/diagnose-layout.cjs"
+      - ".github/workflows/performance-audit.yml"
+  workflow_dispatch:
   workflow_run:
     workflows: ["Deploy LOGOS to GitHub Pages"]
     types: [completed]
