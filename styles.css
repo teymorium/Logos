@@ -1473,3 +1473,31 @@
       .js-ready .delay-4 { transition-delay: 200ms; }
       .js-ready .delay-5 { transition-delay: 250ms; }
     }
+
+/* LOGOS route stickers — one consistent, high-clarity icon family for both themes. */
+.logos-goal-icon {
+  width: 78%;
+  height: 78%;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.16));
+}
+.logos-goal-icon--clock { width: 84%; height: 84%; }
+.logos-goal-icon--teacher { width: 82%; height: 82%; }
+.logos-goal-icon--hashtag { width: 86%; height: 86%; stroke-width: 2.05; }
+.logos-goal-icon--bookshelf { width: 82%; height: 82%; }
+.logos-goal-icon--lightning { width: 86%; height: 86%; stroke-width: 1.35; }
+.logos-goal-icon--ai { width: 82%; height: 82%; }
+html[data-theme="light"] .logos-goal-icon {
+  filter: drop-shadow(0 1px 1px rgba(23,34,56,.12));
+}
+@media (max-width: 390px) {
+  .logos-goal-icon--clock,
+  .logos-goal-icon--teacher,
+  .logos-goal-icon--bookshelf,
+  .logos-goal-icon--ai { width: 80%; height: 80%; }
+  .logos-goal-icon--hashtag,
+  .logos-goal-icon--lightning { width: 84%; height: 84%; }
+}

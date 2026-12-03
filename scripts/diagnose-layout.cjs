@@ -90,6 +90,71 @@ const VIEWPORTS = [
         };
       });
 
+      const themeChecks = [];
+      for (const theme of ['dark', 'light']) {
+        const currentTheme = await page.evaluate(() => document.documentElement.dataset.theme || 'dark');
+        if (currentTheme !== theme) {
+          await page.click('#themeToggle');
+          await page.waitForFunction(expected => document.documentElement.dataset.theme === expected, {}, theme);
+        }
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const themeCheck = await page.evaluate(expectedTheme => {
+          const expected = ['clock', 'teacher', 'hashtag', 'bookshelf', 'lightning', 'ai'];
+          const expectedColors = expectedTheme === 'light'
+            ? { gold: 'rgb(149, 99, 12)', blue: 'rgb(64, 90, 145)' }
+            : { gold: 'rgb(255, 217, 143)', blue: 'rgb(192, 205, 251)' };
+          const icons = [...document.querySelectorAll('.logos-satellite .logos-goal-icon')].map(svg => {
+            const name = [...svg.classList].find(value => value.startsWith('logos-goal-icon--'))?.replace('logos-goal-icon--', '') || '';
+            const face = svg.closest('.logos-satellite-face');
+            const faceRect = face?.getBoundingClientRect();
+            const rect = svg.getBoundingClientRect();
+            const satellite = svg.closest('.logos-satellite');
+            const color = getComputedStyle(svg).color;
+            const tone = satellite?.classList.contains('is-gold') ? 'gold' : 'blue';
+            const bbox = svg.getBBox();
+            return {
+              name,
+              tone,
+              color,
+              widthRatio: faceRect?.width ? Math.round(rect.width / faceRect.width * 100) / 100 : 0,
+              heightRatio: faceRect?.height ? Math.round(rect.height / faceRect.height * 100) / 100 : 0,
+              shapeCount: svg.querySelectorAll('path,circle,rect,line,polyline,polygon,text').length,
+              visible: !!faceRect && rect.width > 0 && rect.height > 0 && getComputedStyle(svg).visibility === 'visible' && Number(getComputedStyle(svg).opacity) > 0,
+              geometry: { width: Math.round(bbox.width * 100) / 100, height: Math.round(bbox.height * 100) / 100 },
+              background: getComputedStyle(face).backgroundImage
+            };
+          });
+          return {
+            theme: document.documentElement.dataset.theme || 'dark',
+            icons,
+            countOk: icons.length === 6 && expected.every((name, index) => icons[index]?.name === name),
+            scaleOk: icons.every(icon => icon.widthRatio >= .76 && icon.heightRatio >= .76 && icon.widthRatio <= .9 && icon.heightRatio <= .9),
+            geometryOk: icons.every(icon => icon.visible && icon.shapeCount > 0 && icon.geometry.width > 0 && icon.geometry.height > 0),
+            colorOk: icons.every(icon => icon.color === expectedColors[icon.tone]),
+            backgroundOk: icons.every(icon => icon.background && icon.background !== 'none'),
+            viewportWidth: document.documentElement.clientWidth,
+            documentScrollWidth: document.documentElement.scrollWidth
+          };
+        }, theme);
+        themeCheck.pass = themeCheck.countOk && themeCheck.scaleOk && themeCheck.geometryOk && themeCheck.colorOk && themeCheck.backgroundOk && themeCheck.viewportWidth === themeCheck.documentScrollWidth;
+        themeChecks.push(themeCheck);
+        if (!themeCheck.pass) throw new Error('Route icon theme check failed: ' + JSON.stringify(themeCheck));
+        if (viewport.width === 390) {
+          const orbit = await page.$('.logos-orbit-stage');
+          if (orbit) await orbit.screenshot({ path: path.join(outDir, `logos-icons-${theme}-390.png`) });
+        }
+      }
+      const reducedMotionCheck = await (async () => {
+        await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+        const value = await page.evaluate(() => ({
+          rotor: getComputedStyle(document.querySelector('.logos-orbit-rotor')).animationName,
+          face: getComputedStyle(document.querySelector('.logos-satellite-face')).animationName,
+          icon: getComputedStyle(document.querySelector('.logos-goal-icon')).animationName
+        }));
+        await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+        return { ...value, pass: value.rotor === 'none' && value.face === 'none' && value.icon === 'none' };
+      })();
+      if (!reducedMotionCheck.pass) throw new Error('Reduced-motion check failed: ' + JSON.stringify(reducedMotionCheck));
       const samples = [];
       const started = Date.now();
       while (Date.now() - started < 2200) {
@@ -126,6 +191,8 @@ const VIEWPORTS = [
         afterMotion,
         widthRangeDuringAnimation: [Math.min(...widths), Math.max(...widths)],
         scrollXRangeDuringAnimation: [Math.min(...offsets), Math.max(...offsets)],
+        themeChecks,
+        reducedMotionCheck,
         consoleErrors,
         pageErrors
       };
