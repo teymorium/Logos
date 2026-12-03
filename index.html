@@ -147,7 +147,7 @@
     .menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
     .menu-hint { color: var(--muted-2); font-size: 10px; letter-spacing: .04em; }
     .progress-track { position: fixed; z-index: 101; inset-block-start: calc(var(--header-h) - 1px); inset-inline: 0; height: 2px; background: rgba(255,255,255,.035); pointer-events: none; }
-    .progress-track span { display: block; width: 0; height: 100%; transform-origin: right center; background: linear-gradient(90deg, var(--blue), var(--gold)); box-shadow: 0 0 12px rgba(242,184,75,.25); }
+    .progress-track span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: right center; background: linear-gradient(90deg, var(--blue), var(--gold)); box-shadow: 0 0 12px rgba(242,184,75,.25); }
 
     .menu-dialog {
       position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
@@ -1420,6 +1420,71 @@
       .logos-stage-glint { animation: none !important; }
     }
 
+
+    /* LOGOS performance tuning: keep the orbital identity, remove ambient motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      .ambient::after,
+      .ambient-orb,
+      .hero-visual::before,
+      .logos-orbit-stage,
+      .logos-core-aura,
+      .logos-core-ring::after,
+      .logos-satellite-face::after,
+      .logos-stage-glint {
+        animation: none !important;
+      }
+    }
+
+    /* Radial gradients already provide a soft edge; large blur filters only add paint cost. */
+    .ambient::after,
+    .ambient-orb,
+    .hero-visual::before,
+    .logos-orbit-stage::before,
+    .logos-core-aura {
+      filter: none !important;
+    }
+    .logos-satellite-face::after {
+      animation: none !important;
+      opacity: .09;
+    }
+    .logos-stage-glint { opacity: .62; }
+    .logos-core-ring::after { animation: none !important; }
+
+    /* Keep one orbital motion on touch devices; desktop keeps the full 3D billboard correction. */
+    .logos-orbit-rotor { animation-duration: 52s; }
+    .logos-satellite-face { animation-duration: 52s; }
+
+    @media (max-width: 700px) {
+      .ambient::after,
+      .ambient-orb,
+      .hero-visual::before {
+        display: none !important;
+      }
+      .site-header {
+        background: rgba(8,11,20,.96);
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      html[data-theme="light"] .site-header { background: rgba(250,251,253,.97); }
+      .menu-dialog::backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .logos-orbit-rotor { animation-duration: 64s; }
+      .logos-satellite-face { animation: none !important; }
+      .logos-orbit-stage::before { opacity: .72; }
+      .js-ready .reveal {
+        transition-duration: 420ms;
+        transform: translate3d(0, 10px, 0);
+      }
+      .js-ready .reveal.is-visible { transform: translate3d(0, 0, 0); }
+      .js-ready .delay-1 { transition-delay: 50ms; }
+      .js-ready .delay-2 { transition-delay: 100ms; }
+      .js-ready .delay-3 { transition-delay: 150ms; }
+      .js-ready .delay-4 { transition-delay: 200ms; }
+      .js-ready .delay-5 { transition-delay: 250ms; }
+    }
+
   </style>
   <!--
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -1850,7 +1915,7 @@ https://scripts.sil.org/OFL
       const updateProgress = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        if (progress) progress.style.width = `${ratio * 100}%`;
+        if (progress) progress.style.transform = `scaleX(${ratio})`;
         scrollTicking = false;
       };
       window.addEventListener('scroll', () => {
