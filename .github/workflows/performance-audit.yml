@@ -77,7 +77,19 @@ jobs:
               CLS: fmt(a['cumulative-layout-shift']?.numericValue),
               totalTransferBytes: a['total-byte-weight']?.numericValue ?? null,
               resourceSummary: summary,
-              mainThreadTasks: mainThread.map(x => ({ group: x.groupLabel, duration: fmt(x.duration) }))
+              mainThreadTasks: mainThread.map(x => ({ group: x.groupLabel, duration: fmt(x.duration) })),
+              shiftSources: (a['layout-shift-elements']?.details?.items || []).slice(0, 5).map(x => ({
+                node: x.node?.snippet || x.node?.selector || null,
+                score: x.score,
+                cause: x.cause || null
+              })),
+              lcpElement: (a['largest-contentful-paint-element']?.details?.items || []).slice(0, 2).map(x => ({
+                node: x.node?.snippet || x.node?.selector || null,
+                timing: x.timing || null
+              })),
+              relevantAudits: Object.entries(a)
+                .filter(([id]) => /layout-shift|lcp|render-block|non-composited|animation|image-delivery|font-display/.test(id))
+                .map(([id, value]) => ({ id, score: value.score, displayValue: value.displayValue || null }))
             }, null, 2));
           }
           NODE
