@@ -50,7 +50,18 @@ const targetWidth = 372; // 3x the widest 124px presentation on the site.
   execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
   execFileSync('git', ['add', 'index.html', 'logos-brand.webp']);
   execFileSync('git', ['commit', '-m', 'Optimize display-sized LOGOS brand image']);
-  execFileSync('git', ['push', 'origin', 'HEAD:main']);
+  try {
+    execFileSync('git', ['push', 'origin', 'HEAD:main']);
+  } catch (pushError) {
+    // Another audit run may have committed the same WebP asset first.
+    execFileSync('git', ['fetch', 'origin', 'main']);
+    const remoteHtml = execFileSync('git', ['show', 'origin/main:index.html'], { encoding: 'utf8' });
+    if (remoteHtml.includes('./logos-brand.webp')) {
+      console.log('A concurrent audit already published the optimized logo; treating this run as complete.');
+      return;
+    }
+    throw pushError;
+  }
 
   console.log(JSON.stringify({
     optimized: true,
