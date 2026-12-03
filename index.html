@@ -1145,6 +1145,7 @@
       aspect-ratio: 1;
       display: block;
       transform: translate(-50%, -50%);
+      transform-style: preserve-3d;
       border-radius: 50%;
       text-decoration: none;
       pointer-events: auto;
@@ -1166,8 +1167,6 @@
         radial-gradient(circle at 32% 26%, rgba(255,255,255,.15), transparent 44%),
         linear-gradient(145deg, rgba(20,32,55,.96), rgba(8,14,27,.97));
       box-shadow: 0 8px 24px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.12), 0 0 19px rgba(158,178,243,.09);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       transform-style: preserve-3d;
       transform:
         rotateZ(var(--counter-z))
@@ -1203,8 +1202,8 @@
     .logos-goal-icon {
       position: relative;
       z-index: 1;
-      width: 48%;
-      height: 48%;
+      width: 52%;
+      height: 52%;
       overflow: visible;
       animation: logos-satellite-counter var(--orbit-duration) linear infinite;
       transform-origin: 50% 50%;
@@ -1504,7 +1503,7 @@ https://scripts.sil.org/OFL
        <div class="hero-visual reveal delay-2">
         <div class="logos-orbit-stage" role="group" aria-label="شش مسیر اصلی LOGOS">
           <div class="logos-orbit-plane logos-orbit-plane--outer"
-            style="--orbit-duration: 42s; --plane-x: 29deg; --plane-y: -18deg; --plane-z: -12deg; --counter-x: -29deg; --counter-y: 18deg; --counter-z: 12deg;">
+            style="--orbit-duration: 42s; --plane-x: 48deg; --plane-y: -18deg; --plane-z: -12deg; --counter-x: -48deg; --counter-y: 18deg; --counter-z: 12deg;">
             <span class="logos-orbit-track" aria-hidden="true"></span>
             <div class="logos-orbit-rotor">
               <a class="logos-satellite logos-satellite--top is-gold" href="#planner" aria-label="رفتن به برنامه‌ریز و مدیریت مالی">
@@ -1528,7 +1527,7 @@ https://scripts.sil.org/OFL
           </div>
 
           <div class="logos-orbit-plane logos-orbit-plane--middle is-reverse"
-            style="--orbit-duration: 33s; --plane-x: 36deg; --plane-y: 25deg; --plane-z: 24deg; --counter-x: -36deg; --counter-y: -25deg; --counter-z: -24deg;">
+            style="--orbit-duration: 33s; --plane-x: 52deg; --plane-y: 25deg; --plane-z: 24deg; --counter-x: -52deg; --counter-y: -25deg; --counter-z: -24deg;">
             <span class="logos-orbit-track" aria-hidden="true"></span>
             <div class="logos-orbit-rotor">
               <a class="logos-satellite logos-satellite--top is-blue" href="#academy" aria-label="رفتن به آکادمی و کلاس‌های ویدئویی">
@@ -1551,7 +1550,7 @@ https://scripts.sil.org/OFL
           </div>
 
           <div class="logos-orbit-plane logos-orbit-plane--inner"
-            style="--orbit-duration: 27s; --plane-x: 39deg; --plane-y: -32deg; --plane-z: -31deg; --counter-x: -39deg; --counter-y: 32deg; --counter-z: 31deg;">
+            style="--orbit-duration: 27s; --plane-x: 42deg; --plane-y: -32deg; --plane-z: -31deg; --counter-x: -42deg; --counter-y: 32deg; --counter-z: 31deg;">
             <span class="logos-orbit-track" aria-hidden="true"></span>
             <div class="logos-orbit-rotor">
               <a class="logos-satellite logos-satellite--top is-gold" href="#tools" aria-label="رفتن به ابزارهای هوشمند و محاسباتی">
