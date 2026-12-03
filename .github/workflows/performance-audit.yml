@@ -13,7 +13,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lighthouse:
@@ -43,6 +43,9 @@ jobs:
 
       - name: Install browser diagnostics
         run: npm install --prefix /tmp/logos-audit puppeteer-core@24
+
+      - name: Install lossless image optimizer
+        run: npm install --prefix /tmp/logo-optimize sharp
 
       - name: Create report directory
         run: mkdir -p reports reports/layout
@@ -112,6 +115,9 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: node scripts/diagnose-layout.cjs
+
+      - name: Optimize oversized LOGOS logo asset
+        run: node scripts/optimize-logo.cjs
 
       - name: Upload Lighthouse reports and layout captures
         uses: actions/upload-artifact@v4
