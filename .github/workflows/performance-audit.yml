@@ -1,0 +1,90 @@
+name: LOGOS performance audit
+
+on:
+  workflow_run:
+    workflows: ["Deploy LOGOS to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Install pinned Lighthouse
+        run: npm install --global lighthouse@13.6.0
+
+      - name: Create report directory
+        run: mkdir -p reports
+
+      - name: Audit mobile performance
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          lighthouse "https://teymorium.github.io/Logos/" \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --output=json --output-path=./reports/mobile.json --quiet
+
+      - name: Audit desktop performance
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          lighthouse "https://teymorium.github.io/Logos/" \
+            --preset=desktop \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --output=json --output-path=./reports/desktop.json --quiet
+
+      - name: Print measured metrics
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const fmt = (n) => n == null ? null : Math.round(n * 10) / 10;
+          for (const profile of ['mobile', 'desktop']) {
+            const report = JSON.parse(fs.readFileSync(`reports/${profile}.json`, 'utf8'));
+            const a = report.audits;
+            const score = report.categories?.performance?.score;
+            const resources = a['resource-summary']?.details?.items || [];
+            const summary = Object.fromEntries(resources.map(x => [
+              x.resourceType,
+              { requests: x.requestCount, transferBytes: x.transferSize }
+            ]));
+            const mainThread = a['mainthread-work-breakdown']?.details?.items || [];
+            console.log(JSON.stringify({
+              profile,
+              performanceScore: score == null ? null : Math.round(score * 100),
+              FCP_ms: fmt(a['first-contentful-paint']?.numericValue),
+              LCP_ms: fmt(a['largest-contentful-paint']?.numericValue),
+              SpeedIndex_ms: fmt(a['speed-index']?.numericValue),
+              TBT_ms: fmt(a['total-blocking-time']?.numericValue),
+              CLS: fmt(a['cumulative-layout-shift']?.numericValue),
+              totalTransferBytes: a['total-byte-weight']?.numericValue ?? null,
+              resourceSummary: summary,
+              mainThreadTasks: mainThread.map(x => ({ group: x.groupLabel, duration: fmt(x.duration) }))
+            }, null, 2));
+          }
+          NODE
+
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: logos-lighthouse-reports
+          path: reports/
+          retention-days: 14
