@@ -1173,6 +1173,8 @@
         rotateZ(var(--counter-z))
         rotateY(var(--counter-y))
         rotateX(var(--counter-x));
+      animation: logos-satellite-billboard var(--orbit-duration) linear infinite;
+      animation-delay: var(--orbit-delay, 0s);
       transition: border-color 280ms var(--ease), box-shadow 280ms var(--ease), filter 280ms var(--ease), scale 280ms var(--ease);
       backface-visibility: hidden;
     }
@@ -1206,15 +1208,17 @@
       width: 52%;
       height: 52%;
       overflow: visible;
-      animation: logos-satellite-counter var(--orbit-duration) linear infinite;
-      animation-delay: var(--orbit-delay, 0s);
       transform-origin: 50% 50%;
       filter: drop-shadow(0 0 5px currentColor);
     }
-    .logos-orbit-plane.is-reverse .logos-goal-icon { animation-direction: reverse; }
-    @keyframes logos-satellite-counter {
-      from { transform: rotateZ(0deg); }
-      to { transform: rotateZ(-360deg); }
+    .logos-orbit-plane.is-reverse .logos-satellite-face { animation-direction: reverse; }
+    @keyframes logos-satellite-billboard {
+      from {
+        transform: rotateZ(0deg) rotateZ(var(--counter-z)) rotateY(var(--counter-y)) rotateX(var(--counter-x));
+      }
+      to {
+        transform: rotateZ(-360deg) rotateZ(var(--counter-z)) rotateY(var(--counter-y)) rotateX(var(--counter-x));
+      }
     }
     @keyframes logos-satellite-aura {
       0%, 100% { opacity: .07; transform: scale(.72); }
@@ -1353,6 +1357,7 @@
       .logos-orbit-stage,
       .logos-orbit-rotor,
       .logos-goal-icon,
+      .logos-satellite-face,
       .logos-satellite-face::after,
       .logos-core-aura,
       .logos-core-ring::after,
