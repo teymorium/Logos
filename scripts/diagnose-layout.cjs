@@ -161,7 +161,7 @@ const VIEWPORTS = [
             backgroundOk: icons.every(icon => icon.background && icon.background !== 'none'),
             cardCountOk: cardIcons.length === 6 && expected.every((name, index) => cardIcons[index]?.name === name),
             cardExactMatchOk: cardIcons.length === 6 && cardIcons.every(icon => icon.exactMatch),
-            cardScaleOk: cardIcons.length === 6 && cardIcons.every(icon => icon.widthRatio >= .74 && icon.heightRatio >= .74 && icon.widthRatio <= .76 && icon.heightRatio <= .76),
+            cardScaleOk: cardIcons.length === 6 && cardIcons.every(icon => icon.widthRatio >= .77 && icon.heightRatio >= .77 && icon.widthRatio <= .79 && icon.heightRatio <= .79),
             cardGeometryOk: cardIcons.length === 6 && cardIcons.every(icon => icon.visible && icon.background !== 'rgba(0, 0, 0, 0)'),
             cardColorOk: cardIcons.length === 6 && cardIcons.every(icon => icon.color === expectedColors[icon.tone]),
             viewportWidth: document.documentElement.clientWidth,
