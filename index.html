@@ -1369,17 +1369,17 @@
 
     /* Six equally spaced LOGOS targets on one true 3D orbital track. */
     .logos-orbit-plane--outer {
-      --orbit-size: 92%; --plane-x: 27deg; --plane-y: -18deg; --plane-z: -20deg;
+      --orbit-size: 94%; --plane-x: 27deg; --plane-y: -18deg; --plane-z: -20deg;
       border-color: rgba(158,178,243,.20);
     }
     .logos-orbit-plane--primary {
-      --orbit-size: 78%; --plane-x: 42deg; --plane-y: 18deg; --plane-z: -12deg;
+      --orbit-size: 82%; --plane-x: 42deg; --plane-y: 18deg; --plane-z: -12deg;
       border-color: rgba(242,184,75,.38);
       box-shadow: 0 0 26px rgba(242,184,75,.06), inset 0 0 22px rgba(242,184,75,.03);
       pointer-events: none;
     }
     .logos-orbit-plane--inner {
-      --orbit-size: 66%; --plane-x: 48deg; --plane-y: 30deg; --plane-z: 26deg;
+      --orbit-size: 70%; --plane-x: 48deg; --plane-y: 30deg; --plane-z: 26deg;
       border-style: dotted; border-color: rgba(158,178,243,.26);
     }
     .logos-orbit-rotor { animation: logos-orbit-revolution 38s linear infinite; animation-delay: 0s; }
@@ -1403,16 +1403,16 @@
     }
     @media (max-width: 700px) {
       .logos-orbit-stage { perspective: 820px; }
-      .logos-orbit-plane--outer { --orbit-size: 92%; }
-      .logos-orbit-plane--primary { --orbit-size: 80%; }
-      .logos-orbit-plane--inner { --orbit-size: 67%; }
-      .logos-satellite { width: 42px; }
-      .logos-orbit-core { width: clamp(96px, 34%, 128px); }
+      .logos-orbit-plane--outer { --orbit-size: 100%; }
+      .logos-orbit-plane--primary { --orbit-size: 96%; }
+      .logos-orbit-plane--inner { --orbit-size: 78%; }
+      .logos-satellite { width: 36px; }
+      .logos-orbit-core { width: 82px; }
       .logos-g-mark { width: 58%; height: 58%; }
     }
     @media (max-width: 390px) {
-      .logos-satellite { width: 39px; }
-      .logos-orbit-core { width: 94px; }
+      .logos-satellite { width: 35px; }
+      .logos-orbit-core { width: 78px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .logos-orbit-stage, .logos-orbit-rotor, .logos-satellite-face,
