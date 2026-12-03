@@ -108,16 +108,21 @@ const VIEWPORTS = [
             const face = svg.closest('.logos-satellite-face');
             const faceRect = face?.getBoundingClientRect();
             const rect = svg.getBoundingClientRect();
+            const faceLayoutWidth = face?.clientWidth || 0;
+            const faceLayoutHeight = face?.clientHeight || 0;
+            const iconStyle = getComputedStyle(svg);
             const satellite = svg.closest('.logos-satellite');
-            const color = getComputedStyle(svg).color;
+            const color = iconStyle.color;
             const tone = satellite?.classList.contains('is-gold') ? 'gold' : 'blue';
             const bbox = svg.getBBox();
             return {
               name,
               tone,
               color,
-              widthRatio: faceRect?.width ? Math.round(rect.width / faceRect.width * 100) / 100 : 0,
-              heightRatio: faceRect?.height ? Math.round(rect.height / faceRect.height * 100) / 100 : 0,
+              // Computed CSS dimensions avoid the visual foreshortening from the 3-D orbit's rotateY.
+              widthRatio: faceLayoutWidth ? Math.round(parseFloat(iconStyle.width) / faceLayoutWidth * 100) / 100 : 0,
+              heightRatio: faceLayoutHeight ? Math.round(parseFloat(iconStyle.height) / faceLayoutHeight * 100) / 100 : 0,
+              visualRect: { width: Math.round(rect.width * 100) / 100, height: Math.round(rect.height * 100) / 100 }, 
               shapeCount: svg.querySelectorAll('path,circle,rect,line,polyline,polygon,text').length,
               visible: !!faceRect && rect.width > 0 && rect.height > 0 && getComputedStyle(svg).visibility === 'visible' && Number(getComputedStyle(svg).opacity) > 0,
               geometry: { width: Math.round(bbox.width * 100) / 100, height: Math.round(bbox.height * 100) / 100 },
@@ -128,7 +133,7 @@ const VIEWPORTS = [
             theme: document.documentElement.dataset.theme || 'dark',
             icons,
             countOk: icons.length === 6 && expected.every((name, index) => icons[index]?.name === name),
-            scaleOk: icons.every(icon => icon.widthRatio >= .76 && icon.heightRatio >= .76 && icon.widthRatio <= .9 && icon.heightRatio <= .9),
+            scaleOk: icons.every(icon => icon.widthRatio >= .79 && icon.heightRatio >= .79 && icon.widthRatio <= .88 && icon.heightRatio <= .88),
             geometryOk: icons.every(icon => icon.visible && icon.shapeCount > 0 && icon.geometry.width > 0 && icon.geometry.height > 0),
             colorOk: icons.every(icon => icon.color === expectedColors[icon.tone]),
             backgroundOk: icons.every(icon => icon.background && icon.background !== 'none'),
