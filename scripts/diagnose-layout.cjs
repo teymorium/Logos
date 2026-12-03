@@ -126,22 +126,51 @@ const VIEWPORTS = [
               shapeCount: svg.querySelectorAll('path,circle,rect,line,polyline,polygon,text').length,
               visible: !!faceRect && rect.width > 0 && rect.height > 0 && getComputedStyle(svg).visibility === 'visible' && Number(getComputedStyle(svg).opacity) > 0,
               geometry: { width: Math.round(bbox.width * 100) / 100, height: Math.round(bbox.height * 100) / 100 },
-              background: getComputedStyle(face).backgroundImage
+              background: getComputedStyle(face).backgroundImage,
+              markup: svg.innerHTML
+            };
+          });
+          const cardIcons = [...document.querySelectorAll('.ecosystem-card .card-icon .logos-goal-icon')].map((svg, index) => {
+            const name = [...svg.classList].find(value => value.startsWith('logos-goal-icon--'))?.replace('logos-goal-icon--', '') || '';
+            const shell = svg.closest('.card-icon');
+            const style = getComputedStyle(svg);
+            const shellStyle = getComputedStyle(shell);
+            const shellWidth = shell?.clientWidth || 0;
+            const shellHeight = shell?.clientHeight || 0;
+            const tone = shell?.classList.contains('is-gold') ? 'gold' : 'blue';
+            return {
+              name,
+              tone,
+              color: style.color,
+              widthRatio: shellWidth ? Math.round(parseFloat(style.width) / shellWidth * 100) / 100 : 0,
+              heightRatio: shellHeight ? Math.round(parseFloat(style.height) / shellHeight * 100) / 100 : 0,
+              background: shellStyle.backgroundColor,
+              borderColor: shellStyle.borderTopColor,
+              visible: !!shell && shell.getBoundingClientRect().width > 0 && getComputedStyle(svg).visibility === 'visible',
+              exactMatch: !!icons[index] && svg.innerHTML === icons[index].markup && name === icons[index].name
             };
           });
           return {
             theme: document.documentElement.dataset.theme || 'dark',
             icons,
+            cardIcons,
             countOk: icons.length === 6 && expected.every((name, index) => icons[index]?.name === name),
             scaleOk: icons.every(icon => icon.widthRatio >= .79 && icon.heightRatio >= .79 && icon.widthRatio <= .88 && icon.heightRatio <= .88),
             geometryOk: icons.every(icon => icon.visible && icon.shapeCount > 0 && icon.geometry.width > 0 && icon.geometry.height > 0),
             colorOk: icons.every(icon => icon.color === expectedColors[icon.tone]),
             backgroundOk: icons.every(icon => icon.background && icon.background !== 'none'),
+            cardCountOk: cardIcons.length === 6 && expected.every((name, index) => cardIcons[index]?.name === name),
+            cardExactMatchOk: cardIcons.length === 6 && cardIcons.every(icon => icon.exactMatch),
+            cardScaleOk: cardIcons.length === 6 && cardIcons.every(icon => icon.widthRatio >= .74 && icon.heightRatio >= .74 && icon.widthRatio <= .76 && icon.heightRatio <= .76),
+            cardGeometryOk: cardIcons.length === 6 && cardIcons.every(icon => icon.visible && icon.background !== 'rgba(0, 0, 0, 0)'),
+            cardColorOk: cardIcons.length === 6 && cardIcons.every(icon => icon.color === expectedColors[icon.tone]),
             viewportWidth: document.documentElement.clientWidth,
             documentScrollWidth: document.documentElement.scrollWidth
           };
         }, theme);
-        themeCheck.pass = themeCheck.countOk && themeCheck.scaleOk && themeCheck.geometryOk && themeCheck.colorOk && themeCheck.backgroundOk && themeCheck.viewportWidth === themeCheck.documentScrollWidth;
+        themeCheck.pass = themeCheck.countOk && themeCheck.scaleOk && themeCheck.geometryOk && themeCheck.colorOk && themeCheck.backgroundOk &&
+          themeCheck.cardCountOk && themeCheck.cardExactMatchOk && themeCheck.cardScaleOk && themeCheck.cardGeometryOk && themeCheck.cardColorOk &&
+          themeCheck.viewportWidth === themeCheck.documentScrollWidth;
         themeChecks.push(themeCheck);
         if (!themeCheck.pass) throw new Error('Route icon theme check failed: ' + JSON.stringify(themeCheck));
         if (viewport.width === 390) {

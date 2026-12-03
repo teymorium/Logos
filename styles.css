@@ -1501,3 +1501,41 @@ html[data-theme="light"] .logos-goal-icon {
   .logos-goal-icon--hashtag,
   .logos-goal-icon--lightning { width: 84%; height: 84%; }
 }
+
+/* Reuse the exact orbital SVG stickers in the six product cards below. */
+.ecosystem-card .card-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+}
+.ecosystem-card .card-icon .logos-goal-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  max-width: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.16));
+}
+.ecosystem-card .card-icon.is-gold {
+  color: var(--gold-soft);
+  border-color: rgba(242,184,75,.34);
+  background: rgba(242,184,75,.085);
+}
+.ecosystem-card .card-icon.is-blue {
+  color: var(--blue-soft);
+  border-color: rgba(158,178,243,.3);
+  background: rgba(158,178,243,.075);
+}
+html[data-theme="light"] .ecosystem-card .card-icon.is-gold {
+  color: #95630C;
+  border-color: #E8D5AE;
+  background: #F7EBD1;
+}
+html[data-theme="light"] .ecosystem-card .card-icon.is-blue {
+  color: #405A91;
+  border-color: #D5DEEC;
+  background: #EAF0F9;
+}
