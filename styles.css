@@ -1541,25 +1541,26 @@ html[data-theme="light"] .ecosystem-card .card-icon.is-blue {
 }
 
 
-/* LOGOStik brand extension: retain the existing mark and append the new tik wordmark. */
+/* LOGOStik wordmark: one consistent mark + tik lockup in header and footer. */
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 .brand-tik {
   display: inline-block;
-  margin-inline-start: -10px;
+  margin: 0;
   color: var(--gold-soft);
   font: 800 24px/1 Arial, sans-serif;
   letter-spacing: -.075em;
   text-shadow: 0 0 18px rgba(242,184,75,.16);
 }
-.footer-brand-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.footer-brand-wrap .brand-tik {
-  margin-inline-start: -8px;
-  font-size: 32px;
-}
+.brand-wordmark .footer-brand { display: block; }
+.footer-main .brand-wordmark { gap: 7px; }
+.footer-main .brand-tik { font-size: 32px; }
 @media (max-width: 700px) {
   .brand-tik { font-size: 21px; }
-  .footer-brand-wrap .brand-tik { font-size: 28px; }
+  .footer-main .brand-tik { font-size: 28px; }
 }
