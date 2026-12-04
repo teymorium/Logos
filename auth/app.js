@@ -433,7 +433,10 @@
   async function persistDraft() {
     if (!isConfigured() || !state.user) return;
     state.draft._step = state.step;
-    const safeDraft = Object.assign({}, state.draft);\n    delete safeDraft.avatarFile;\n    delete safeDraft.avatarPreview;\n    const result = await state.client.rpc("save_onboarding_draft", { p_data: safeDraft });
+    const safeDraft = Object.assign({}, state.draft);
+    delete safeDraft.avatarFile;
+    delete safeDraft.avatarPreview;
+    const result = await state.client.rpc("save_onboarding_draft", { p_data: safeDraft });
     if (result.error) notice(mapError(result.error, "ذخیرهٔ پیش‌نویس انجام نشد."), "error");
   }
 
