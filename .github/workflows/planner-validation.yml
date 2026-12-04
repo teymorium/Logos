@@ -1,4 +1,4 @@
-name: Validate LOGOStik Planner
+name: Validate LOGOStik Planner workspace
 on:
   pull_request:
     branches: [main]
