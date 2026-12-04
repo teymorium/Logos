@@ -7,7 +7,7 @@ create schema if not exists extensions;
 -- Core account profile. Auth credentials remain exclusively in auth.users.
 create table if not exists public.profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  user_id_public text not null unique default ('LG-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 12))),
+  user_id_public text not null unique default ('LG-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 20))),
   username text not null,
   display_name text,
   first_name text not null,

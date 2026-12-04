@@ -9,6 +9,7 @@ const migration = read("supabase/migrations/20261204000100_logostik_identity.sql
 const fallback = read("404.html");
 const config = read("auth/config.runtime.js");
 const pages = read(".github/workflows/pages.yml");
+const publicConfigGenerator = read("scripts/generate-public-auth-config.cjs");
 const checks = [];
 const check = (name, ok) => checks.push([name, Boolean(ok)]);
 const routes = ["login","register","forgot-password","reset-password","verify-email","onboarding","account","account/profile","account/security","account/roles","account/settings","auth/callback"];
@@ -35,6 +36,7 @@ check("Teacher verification defaults to pending", migration.includes("verificati
 check("Avatar bucket is private and size/MIME limited", migration.includes("values('avatars','avatars',false,2097152"));
 check("Auth page loads public configuration without embedding secrets", config.includes('url: ""') && config.includes('publishableKey: ""') && !config.includes("sb_secret_"));
 check("GitHub Pages deployment reads only repository variables", pages.includes("vars.SUPABASE_URL") && pages.includes("vars.SUPABASE_PUBLISHABLE_KEY"));
+check("Frontend build rejects private Supabase keys, including legacy service_role JWTs", publicConfigGenerator.includes('payload.role === "anon"') && publicConfigGenerator.includes("Refusing to expose a private Supabase key"));
 check("Auth interface supports RTL, responsive layout and reduced motion", css.includes("dir") || fallback.includes('dir="rtl"'));
 check("Auth interface includes mobile and reduced-motion styles", css.includes("@media(max-width:600px)") && css.includes("prefers-reduced-motion"));
 let failed = 0;

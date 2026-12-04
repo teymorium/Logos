@@ -8,9 +8,24 @@ const publishableKey = String(process.env.SUPABASE_PUBLISHABLE_KEY || process.en
 const anonKey = String(process.env.SUPABASE_ANON_KEY || "").trim();
 const siteUrl = String(process.env.PUBLIC_SITE_URL || "https://teymorium.github.io/Logos/").trim();
 
-if (/service[_-]?role|sb_secret_/i.test(publishableKey) || /service[_-]?role|sb_secret_/i.test(anonKey)) {
-  throw new Error("A secret Supabase key was supplied to the public frontend build. Use only a publishable/anon key.");
+function assertPublicKey(name, key) {
+  if (!key) return;
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return;
+  const parts = key.split(".");
+  if (parts.length === 3) {
+    let payload;
+    try {
+      payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+    } catch (_) {
+      throw new Error(name + " is not a valid public Supabase key.");
+    }
+    if (payload && payload.role === "anon") return;
+    throw new Error(name + " is not an anon/public key. Refusing to expose a private Supabase key.");
+  }
+  throw new Error(name + " must be a Supabase publishable key or legacy anon JWT.");
 }
+assertPublicKey("SUPABASE_PUBLISHABLE_KEY", publishableKey);
+assertPublicKey("SUPABASE_ANON_KEY", anonKey);
 if (supabaseUrl) {
   const parsed = new URL(supabaseUrl);
   if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
