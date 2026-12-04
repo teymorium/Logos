@@ -9,6 +9,7 @@ on:
       - "scripts/generate-public-auth-config.cjs"
       - "scripts/generate-static-auth-routes.cjs"
       - "auth/route-template.html"
+      - "scripts/test-identity-migration.sql"
       - "scripts/validate-auth.cjs"
       - "scripts/validate-academy.cjs"
       - "index.html"
@@ -56,3 +57,24 @@ jobs:
         run: node scripts/validate-auth.cjs
       - name: Validate Academy regression checks
         run: node scripts/validate-academy.cjs
+
+  database-migration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: logostik_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d logostik_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run identity migration and RLS smoke tests on PostgreSQL
+        run: PGPASSWORD=postgres psql -h localhost -U postgres -d logostik_test -v ON_ERROR_STOP=1 -f scripts/test-identity-migration.sql
