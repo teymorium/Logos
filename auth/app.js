@@ -281,7 +281,7 @@
         '<p class="field-hint">فهرست نظام‌ها و پایه‌ها از جدول آموزشی دریافت می‌شود. در صورت خالی‌بودن فهرست، ابتدا کاتالوگ کشور در دیتابیس باید تکمیل شود.</p>';
     }
     if (role === "teacher") {
-      return field("تخصص اصلی", "specialization", "text", p.specialization, 'required maxlength="120" placeholder="مثلاً ریاضی") +
+      return field("تخصص اصلی", "specialization", "text", p.specialization, 'required maxlength="120" placeholder="مثلاً ریاضی"') +
         field("درس‌های قابل‌تدریس (با ویرگول جدا کن)", "teaching_subjects", "text", p.teaching_subjects, 'required maxlength="400" placeholder="ریاضی، فیزیک، شیمی"') +
         field("مقاطع یا پایه‌های تدریس", "teaching_levels", "text", p.teaching_levels, 'maxlength="300" placeholder="متوسطهٔ اول، متوسطهٔ دوم"') +
         field("سابقهٔ تدریس به سال", "years_of_experience", "number", p.years_of_experience, 'min="0" max="60" step="1"') +
@@ -291,7 +291,7 @@
     }
     if (role === "university_student") {
       return field("نام دانشگاه", "university_name", "text", p.university_name, 'required maxlength="180"') +
-        field("مقطع تحصیلی", "degree_level", "text", p.degree_level, 'required maxlength="80" placeholder="کارشناسی، کارشناسی ارشد…") +
+        field("مقطع تحصیلی", "degree_level", "text", p.degree_level, 'required maxlength="80" placeholder="کارشناسی، کارشناسی ارشد…"') +
         field("رشته", "field_of_study", "text", p.field_of_study, 'required maxlength="120"') +
         field("گرایش (اختیاری)", "major", "text", p.major, 'maxlength="120"') +
         field("سال تحصیلی (اختیاری)", "academic_year", "text", p.academic_year, 'maxlength="30"');
