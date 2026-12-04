@@ -1,7 +1,7 @@
 {
-  "name": "LOGOS",
-  "short_name": "LOGOS",
-  "description": "LOGOS Web App",
+  "name": "LOGOStik",
+  "short_name": "LOGOStik",
+  "description": "LOGOStik Web App",
   "start_url": "/Logos/",
   "scope": "/Logos/",
   "display": "standalone",
