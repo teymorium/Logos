@@ -1,13 +1,13 @@
-name: Validate LOGOStik Planner workspace
+name: Validate LOGOStik Planner
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches: [feat/logostik-planner-v1]
     paths:
       - "index.html"
       - "products/planner/**"
       - ".github/workflows/planner-validation.yml"
-  push:
-    branches: [feat/logostik-planner-v1, main]
+  pull_request:
+    branches: [main]
     paths:
       - "index.html"
       - "products/planner/**"
@@ -118,5 +118,3 @@ jobs:
           PY
       - name: Check patch whitespace
         run: git diff --check
-
-# Trigger validation against the latest Planner source commit.
