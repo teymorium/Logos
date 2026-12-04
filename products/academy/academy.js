@@ -115,7 +115,8 @@ const quiz=e.target.closest("[data-quiz]");if(quiz){openQuiz(quiz.dataset.quiz);
 const done=e.target.closest("[data-complete]");if(done){const id=lessonId(done.dataset.courseId,activeChapter,Number(done.dataset.complete));if(!state.completed.includes(id))state.completed.push(id);save();stats();toast("پیشرفت درس ذخیره شد.");openLesson(done.dataset.courseId,Number(done.dataset.complete));return}
 const note=e.target.closest("[data-save-note]");if(note){state.notes[note.dataset.saveNote]=$("#lessonNote").value;save();toast("یادداشت ذخیره شد.");return}
 const back=e.target.closest("[data-back-course]");if(back){openCourse(back.dataset.backCourse);return}
-const role=e.target.closest("[data-role]");if(role){state.role=role.dataset.role;save();renderRole();return}\nconst roleOpen=e.target.closest("[data-role-open]");if(roleOpen){if(roleOpen.dataset.roleOpen==="teacher")teacherDashboard();else if(roleOpen.dataset.roleOpen==="admin")report();else $("#subjects").scrollIntoView({behavior:"smooth"});return}
+const role=e.target.closest("[data-role]");if(role){state.role=role.dataset.role;save();renderRole();return}
+const roleOpen=e.target.closest("[data-role-open]");if(roleOpen){if(roleOpen.dataset.roleOpen==="teacher")teacherDashboard();else if(roleOpen.dataset.roleOpen==="admin")report();else $("#subjects").scrollIntoView({behavior:"smooth"});return}
 const action=e.target.closest("[data-action]");if(action){if(action.dataset.action==="browse")$("#subjects").scrollIntoView({behavior:"smooth"});if(action.dataset.action==="progress")report();if(action.dataset.action==="reset"&&confirm("تمام پیشرفت‌ها، یادداشت‌ها و دوره‌های نمایشی این مرورگر پاک شوند؟")){state={...seed};save();renderSubjects();stats();renderRole();toast("داده‌های نمایشی بازنشانی شد.")}return}
 const manage=e.target.closest("[data-manage-course]");if(manage){manageCourse(manage.dataset.manageCourse);return}
 });
