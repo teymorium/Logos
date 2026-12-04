@@ -37,7 +37,7 @@ list.innerHTML=active.length?active.map(c=>{const done=c.chapters.reduce((n,ch,i
 function renderRole(){
 $$("[data-role]").forEach(b=>b.classList.toggle("active",b.dataset.role===state.role));
 const tools={student:["ادامهٔ دوره‌های ثبت‌نام‌شده","یادداشت‌های شخصی درس‌ها","نتایج آزمون‌های تمرینی","نمایش میزان پیشرفت"],teacher:["ساخت دوره و تعریف فصل‌ها","افزودن درس و محتوای متنی","مدیریت وضعیت پیش‌نویس و انتشار","مرور ساختار دوره‌های موجود"],admin:["مشاهدهٔ فهرست دوره‌ها","بررسی محتوای نمونه و سفارشی","گزارش کلی فعالیت همین مرورگر","ابزار بازنشانی دادهٔ نمایشی"]};
-$("#roleTools").innerHTML=tools[state.role].map(x=>`<div class="role-tool">◇ &nbsp;${x}</div>`).join("");
+$("#roleTools").innerHTML=tools[state.role].map(x=>`<div class="role-tool">◇ &nbsp;${x}</div>`).join("")+(state.role==="teacher"?'<button class="action-btn primary" data-role-open="teacher">ورود به استودیو مدرس ←</button>':state.role==="admin"?'<button class="action-btn" data-role-open="admin">مشاهدهٔ گزارش آکادمی ←</button>':'<button class="action-btn" data-role-open="student">مرور دوره‌ها ←</button>');
 $("#profileLabel").textContent=state.role==="teacher"?"فضای مدرس":state.role==="admin"?"فضای مدیر":"فضای یادگیرنده";
 $("#welcomeTitle").textContent=state.role==="teacher"?"فضای طراحی دورهٔ آموزشی":state.role==="admin"?"نمای کلی مدیریت آکادمی":"خوش آمدی به مسیر یادگیری";
 $("#welcomeText").textContent=state.role==="teacher"?"می‌توانی دورهٔ نمونه بسازی و ساختار فصل‌ها و درس‌ها را تعریف کنی.":state.role==="admin"?"داده‌های این نسخه فقط در همین مرورگر نگهداری می‌شوند.":"یک رشته را انتخاب کن، در دوره ثبت‌نام کن و یادگیری را آغاز کن.";
@@ -115,7 +115,7 @@ const quiz=e.target.closest("[data-quiz]");if(quiz){openQuiz(quiz.dataset.quiz);
 const done=e.target.closest("[data-complete]");if(done){const id=lessonId(done.dataset.courseId,activeChapter,Number(done.dataset.complete));if(!state.completed.includes(id))state.completed.push(id);save();stats();toast("پیشرفت درس ذخیره شد.");openLesson(done.dataset.courseId,Number(done.dataset.complete));return}
 const note=e.target.closest("[data-save-note]");if(note){state.notes[note.dataset.saveNote]=$("#lessonNote").value;save();toast("یادداشت ذخیره شد.");return}
 const back=e.target.closest("[data-back-course]");if(back){openCourse(back.dataset.backCourse);return}
-const role=e.target.closest("[data-role]");if(role){state.role=role.dataset.role;save();renderRole();return}
+const role=e.target.closest("[data-role]");if(role){state.role=role.dataset.role;save();renderRole();return}\nconst roleOpen=e.target.closest("[data-role-open]");if(roleOpen){if(roleOpen.dataset.roleOpen==="teacher")teacherDashboard();else if(roleOpen.dataset.roleOpen==="admin")report();else $("#subjects").scrollIntoView({behavior:"smooth"});return}
 const action=e.target.closest("[data-action]");if(action){if(action.dataset.action==="browse")$("#subjects").scrollIntoView({behavior:"smooth"});if(action.dataset.action==="progress")report();if(action.dataset.action==="reset"&&confirm("تمام پیشرفت‌ها، یادداشت‌ها و دوره‌های نمایشی این مرورگر پاک شوند؟")){state={...seed};save();renderSubjects();stats();renderRole();toast("داده‌های نمایشی بازنشانی شد.")}return}
 const manage=e.target.closest("[data-manage-course]");if(manage){manageCourse(manage.dataset.manageCourse);return}
 });
