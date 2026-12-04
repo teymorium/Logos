@@ -7,6 +7,7 @@ const js=read("products/academy/academy.js");
 const css=read("products/academy/academy.css");
 const required=["math","physics","biology","chemistry","geology"];
 const checks=[
+["Editor actions use one delegated click handler",(js.match(/document\.addEventListener\("click"/g)||[]).length===1 && !js.includes('#addChapter").onclick')],
 ["Academy HTML exists",html.includes('<html lang="fa" dir="rtl"')],
 ["Stylesheet is linked",html.includes('href="./academy.css"')],
 ["Application script is linked",html.includes('src="./academy.js"')],
