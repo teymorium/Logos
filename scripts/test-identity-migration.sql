@@ -43,6 +43,17 @@ $$;
 
 \ir ../supabase/migrations/20261204000100_logostik_identity.sql
 
+DO $
+DECLARE v_rls boolean; v_policy_count integer;
+BEGIN
+  SELECT c.relrowsecurity INTO v_rls FROM pg_class c WHERE c.oid='storage.objects'::regclass;
+  IF v_rls IS DISTINCT FROM true THEN RAISE EXCEPTION 'Storage objects RLS is not enabled'; END IF;
+  SELECT count(*) INTO v_policy_count FROM pg_policies
+    WHERE schemaname='storage' AND tablename='objects'
+      AND policyname IN ('avatars_read_own','avatars_insert_own','avatars_update_own','avatars_delete_own');
+  IF v_policy_count <> 4 THEN RAISE EXCEPTION 'Private avatar policies were not all created'; END IF;
+END $;
+
 INSERT INTO auth.users(id,email,email_confirmed_at)
 VALUES ('11111111-1111-4111-8111-111111111111','ci-student@example.invalid',now());
 
