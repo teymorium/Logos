@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="آکادمی LOGOStik؛ مسیرهای یادگیری ریاضی و فیزیک، نقشه راه موضوعی و کلاس‌های ویدئویی در حال آماده‌سازی.">
+  <title>آکادمی LOGOStik | ریاضی و فیزیک</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../../app-icon-192.png">
+  <link rel="stylesheet" href="./academy.css">
+  <script src="./academy.js" defer></script>
+</head>
+<body data-page="academy">
+
+<header class="academy-header">
+  <div class="academy-shell header-inner">
+    <a class="academy-brand" href="../../" aria-label="بازگشت به LOGOStik">
+      <span class="brand-emblem">L<span>.</span></span>
+      <span class="brand-copy"><strong>LOGOStik</strong><small>ACADEMY / LEARNING SPACE</small></span>
+    </a>
+    <nav class="header-nav" aria-label="ناوبری آکادمی">
+      <a href="#subjects">رشته‌ها</a>
+      <a href="#method">روش یادگیری</a>
+      <a href="../../">وب‌سایت اصلی</a>
+    </nav>
+    <div class="header-actions">
+      <a class="back-home" href="../../"><span aria-hidden="true">↗</span> بازگشت به LOGOStik</a>
+      <button class="theme-button" id="themeToggle" type="button" aria-label="فعال‌کردن حالت روشن" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">☼</span><span data-theme-label>حالت روشن</span></button>
+      <details class="mobile-links">
+        <summary aria-label="باز کردن ناوبری">☰</summary>
+        <nav aria-label="ناوبری موبایل">
+          <a href="#subjects">رشته‌ها</a>
+          <a href="#method">روش یادگیری</a>
+          <a href="../../">وب‌سایت اصلی</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main class="academy-shell">
+  <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="../../">LOGOStik</a><span>/</span><span class="crumb-current">آکادمی</span></nav>
+  <section class="hero" aria-labelledby="academy-title">
+    <div class="hero-copy">
+      <p class="eyebrow">LOGOStik / ACADEMY</p>
+      <h1 id="academy-title">یادگیری را از <em>فهمیدن</em> شروع کن.</h1>
+      <p class="hero-lead">به فضای آموزشی LOGOStik خوش آمدی؛ جایی برای یادگیری قدم‌به‌قدم، دیدن ارتباط میان مفاهیم و ساختن مهارت حل مسئله. در شروع، دو مسیر ریاضی و فیزیک را برایت آماده کرده‌ایم.</p>
+      <div class="hero-actions"><a class="button-primary" href="#subjects">کشف مسیرهای آموزشی <span aria-hidden="true">←</span></a><a class="button-quiet" href="#method">آکادمی چطور کار می‌کند؟</a></div>
+      <div class="hero-meta"><span><i></i> دو رشتهٔ آغازین</span><span><i></i> نقشهٔ راه آموزشی</span><span><i></i> بدون ویدئوی منتشرشده در حال حاضر</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-frame"><div class="visual-grid"></div><div class="visual-core">L<span style="font-size:.55em">.</span></div><span class="visual-tag visual-tag--one">MATH / 01</span><span class="visual-tag visual-tag--two">PHYSICS / 02</span><span class="visual-tag visual-tag--three">LEARN · THINK · SOLVE</span><div class="visual-caption"><span>ACADEMIC SPACE</span><span>EST. LOGOStik</span></div></div>
+    </div>
+  </section>
+
+  <section class="metrics-strip" aria-label="وضعیت آکادمی">
+    <div class="metric"><span class="metric-icon">02</span><div><strong>۲ مسیر</strong><small>ریاضی و فیزیک</small></div></div>
+    <div class="metric"><span class="metric-icon">◎</span><div><strong>۰ ویدئو</strong><small>هنوز محتوای ویدئویی منتشر نشده</small></div></div>
+    <div class="metric"><span class="metric-icon">↗</span><div><strong>نقشهٔ راه</strong><small>ساختار اولیهٔ موضوعات</small></div></div>
+  </section>
+
+  <section class="section" id="subjects" aria-labelledby="subjects-title">
+    <div class="section-heading"><div><p class="section-kicker">01 / CHOOSE YOUR SUBJECT</p><h2 id="subjects-title">از کدام مسیر شروع می‌کنی؟</h2><p>هر رشته فضای اختصاصی خودش را دارد. وارد مسیر شو و نقشهٔ موضوعات را ببین.</p></div><span class="section-count">فقط دو رشته فعال‌اند</span></div>
+    <div class="search-row"><label class="search-box"><input type="search" aria-label="جست‌وجو در رشته‌ها" placeholder="جست‌وجو در ریاضی یا فیزیک..." data-filter-input=".subject-card" data-empty-target="#subjectEmpty"></label><span class="search-hint">برای پیدا کردن مسیر موردنظرت جست‌وجو کن.</span></div>
+    <div class="subject-grid">
+      <a class="subject-card" href="./math/" data-keywords="ریاضی ریاضیات algebra geometry calculus mathematics معادله تابع هندسه آمار">
+        <div class="subject-card-top"><span class="subject-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16h40M12 32h40M12 48h40" stroke="currentColor" stroke-width="2" opacity=".22"/><path d="M22 11l-8 43M47 11 39 53M8 25h48M5 40h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg></span><span class="status-pill">مسیر در حال آماده‌سازی</span></div>
+        <h3>ریاضی</h3><span class="en-title">MATHEMATICS / 01</span>
+        <p>از پایه‌های محاسبات و جبر تا تابع، هندسه، حسابان و آمار؛ مفاهیم را به هم وصل کن و قدرت حل مسئله‌ات را بساز.</p>
+        <div class="subject-card-bottom"><span>۶ خوشهٔ موضوعی پیشنهادی</span><strong>ورود به مسیر <span class="subject-card-arrow" aria-hidden="true">←</span></strong></div>
+      </a>
+      <a class="subject-card subject-card--physics" href="./physics/" data-keywords="فیزیک physics mechanics motion energy waves electricity optics نیرو حرکت انرژی موج الکتریسیته">
+        <div class="subject-card-top"><span class="subject-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="4" fill="currentColor"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-32 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(32 32 32)"/><circle cx="53" cy="18" r="4" fill="currentColor"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg></span><span class="status-pill">مسیر در حال آماده‌سازی</span></div>
+        <h3>فیزیک</h3><span class="en-title">PHYSICS / 02</span>
+        <p>از اندازه‌گیری و حرکت تا نیرو، انرژی، موج و الکتریسیته؛ پدیده‌های جهان را با مدل‌سازی و استدلال بفهم.</p>
+        <div class="subject-card-bottom"><span>۷ خوشهٔ موضوعی پیشنهادی</span><strong>ورود به مسیر <span class="subject-card-arrow" aria-hidden="true">←</span></strong></div>
+      </a>
+    </div>
+    <div class="empty-filter" id="subjectEmpty" role="status">مسیر مرتبطی پیدا نشد. عبارت دیگری را امتحان کن.</div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <div class="section-heading"><div><p class="section-kicker">02 / LEARNING FLOW</p><h2 id="method-title">مسیر یادگیری در آکادمی</h2><p>ساختار را طوری می‌چینیم که هر مفهوم مقدمه‌ای برای فهم مفهوم بعدی باشد.</p></div></div>
+    <div class="path-steps">
+      <article class="path-step"><span class="step-number">STEP / 01</span><strong>انتخاب رشته</strong><p>از میان ریاضی و فیزیک، مسیر متناسب با هدفت را انتخاب کن.</p></article>
+      <article class="path-step"><span class="step-number">STEP / 02</span><strong>شناخت نقشهٔ راه</strong><p>موضوعات و پیش‌نیازها را ببین تا بدانی هر مبحث کجای مسیر قرار می‌گیرد.</p></article>
+      <article class="path-step"><span class="step-number">STEP / 03</span><strong>کلاس و تمرین</strong><p>با انتشار درس‌ها، محتوای ویدئویی و تمرین‌های همان بخش در همین فضا قرار می‌گیرند.</p></article>
+    </div>
+    <aside class="note-panel"><span class="note-mark" aria-hidden="true">i</span><div><strong>یک نکته دربارهٔ وضعیت فعلی آکادمی</strong><p>هنوز هیچ ویدئوی آموزشی ضبط یا منتشر نشده است. سرفصل‌های نمایش‌داده‌شده نقشهٔ راه پیشنهادی‌اند، نه دوره‌های آماده یا کلاس‌های قابل پخش. این فضا برای اضافه‌شدن محتوای واقعی آماده شده است.</p></div></aside>
+  </section>
+</main>
+<footer class="academy-shell subject-footer"><span>LOGOStik / ACADEMY</span><a href="../../">بازگشت به وب‌سایت اصلی ←</a><span>THINK · CREATE · BUILD</span></footer>
+</body>
+</html>
