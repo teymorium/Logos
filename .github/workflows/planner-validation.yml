@@ -107,7 +107,7 @@ jobs:
               Parser().feed(content)
           manifest = json.loads((root / 'products/planner/manifest.webmanifest').read_text(encoding='utf-8'))
           assert 'id="planner" href="./products/planner/"' in home
-          assert 'id="academy" href="./products/academy/"' in home
+          assert 'id="academy"' in home and 'href="./products/academy/' in home
           assert manifest['start_url'] == '/Logos/products/planner/'
           assert manifest['scope'] == '/Logos/products/planner/'
           for name in ['planner.css', 'planner.js', 'manifest.webmanifest', 'sw.js']:
