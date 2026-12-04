@@ -1,0 +1,28 @@
+name: Validate LOGOStik Academy
+on:
+  push:
+    branches: [feature/logostik-academy-platform]
+    paths:
+      - "products/academy/**"
+      - "scripts/validate-academy.cjs"
+      - ".github/workflows/academy-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "products/academy/**"
+      - "scripts/validate-academy.cjs"
+      - ".github/workflows/academy-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check products/academy/academy.js
+      - name: Validate Academy structure
+        run: node scripts/validate-academy.cjs
