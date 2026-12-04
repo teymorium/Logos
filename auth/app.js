@@ -718,6 +718,11 @@
         footerLinks([["خروج از حساب", "login"]]));
       return;
     }
+    const privateRoute = route === "onboarding" || route.indexOf("account") === 0;
+    if (privateRoute && !state.user) { renderLogin(); return; }
+    if (state.user && state.user.email && !state.user.email_confirmed_at && route !== "verify-email") { renderVerify(); return; }
+    if (state.user && !state.profile && route.indexOf("account") === 0) { renderOnboarding(); return; }
+    if (state.user && state.profile && route === "onboarding") { renderAccount(); return; }
     if (route === "login") renderLogin();
     else if (route === "register") renderRegister();
     else if (route === "forgot-password") renderForgot();
@@ -820,6 +825,12 @@
       if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
         notice("فرمت تصویر مجاز نیست یا حجم فایل بیش از ۲ مگابایت است.", "error");
         input.value = "";
+      } else {
+        if (state.draft.avatarPreview) URL.revokeObjectURL(state.draft.avatarPreview);
+        state.draft.avatarFile = file;
+        state.draft.avatarPreview = URL.createObjectURL(file);
+        const preview = root.querySelector(".avatar-preview");
+        if (preview) preview.innerHTML = '<img src="' + esc(state.draft.avatarPreview) + '" alt="پیش‌نمایش تصویر پروفایل">';
       }
     }
   });
