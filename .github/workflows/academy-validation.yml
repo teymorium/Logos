@@ -1,7 +1,7 @@
 name: Validate LOGOStik Academy
 on:
   push:
-    branches: [feature/logostik-academy-platform]
+    branches: [main, feature/logostik-academy-platform]
     paths:
       - "products/academy/**"
       - "scripts/validate-academy.cjs"
