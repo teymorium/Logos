@@ -7,7 +7,7 @@ on:
       - "products/planner/**"
       - ".github/workflows/planner-validation.yml"
   push:
-    branches: [main]
+    branches: [feat/logostik-planner-v1, main]
     paths:
       - "index.html"
       - "products/planner/**"
