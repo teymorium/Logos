@@ -12,7 +12,7 @@
   const publicKey = config.publishableKey || config.anonKey || "";
   const siteUrl = String(config.siteUrl || (window.location.origin + BASE)).replace(/\/?$/, "/");
   const state = {
-    client: null, user: null, session: null, profile: null, roles: [],
+    client: null, user: null, session: null, profile: null, roles: [], avatarUrl: null,
     loading: true, dbError: "", notice: null, busy: false, returnTo: "",
     step: 0, draft: {}, systems: [], grades: [], lastEmail: ""
   };
@@ -126,6 +126,15 @@
             .eq("user_id", state.user.id).maybeSingle();
           if (profileResult.error) throw profileResult.error;
           state.profile = profileResult.data || null;
+          state.avatarUrl = null;
+          if (state.profile && state.profile.avatar_path) {
+            try {
+              const avatarResult = await state.client.storage.from("avatars").createSignedUrl(state.profile.avatar_path, 300);
+              if (!avatarResult.error && avatarResult.data) state.avatarUrl = avatarResult.data.signedUrl || null;
+            } catch (_) {
+              state.avatarUrl = null;
+            }
+          }
           if (state.profile) {
             const rolesResult = await state.client.from("user_roles")
               .select("role,is_primary,status,created_at").eq("user_id", state.user.id);
@@ -322,7 +331,7 @@
     ).join("") || '<p class="empty-note">هنوز نقشی ثبت نشده است.</p>';
     const primary = roleNames[profile.primary_role] || "کاربر LOGOStik";
     frame("حساب کاربری من", "مرکز هویت و دسترسی تو در اکوسیستم LOGOStik.",
-      '<div class="account-hero"><div class="avatar-large">' + esc((profile.display_name || profile.first_name || "L").slice(0, 1)) + '</div><div><h2>' + esc(profile.display_name || ((profile.first_name || "") + " " + (profile.last_name || ""))) + '</h2><p dir="ltr">@' + esc(profile.username) + '</p><small>' + esc(primary) + '</small></div></div>' +
+      '<div class="account-hero"><div class="avatar-large">' + (state.avatarUrl ? '<img src="' + esc(state.avatarUrl) + '" alt="تصویر پروفایل">' : esc((profile.display_name || profile.first_name || "L").slice(0, 1))) + '</div><div><h2>' + esc(profile.display_name || ((profile.first_name || "") + " " + (profile.last_name || ""))) + '</h2><p dir="ltr">@' + esc(profile.username) + '</p><small>' + esc(primary) + '</small></div></div>' +
       '<div class="identity-grid"><div><span>شناسهٔ LOGOStik</span><b dir="ltr">' + esc(profile.user_id_public) + '</b></div><div><span>وضعیت پروفایل</span><b>تکمیل‌شده</b></div><div><span>ایمیل</span><b dir="ltr">' + esc(state.user && state.user.email) + '</b></div></div>' +
       '<section class="account-section"><div class="section-title"><h3>نقش‌های حساب</h3><a href="' + esc(urlFor("account/roles")) + '">مدیریت نقش‌ها</a></div><div class="role-chips">' + roleCards + '</div></section>' +
       '<section class="account-section"><h3>محصولات LOGOStik</h3><div class="product-links"><a href="' + esc(BASE + "products/academy/") + '"><b>Academy</b><small>فضای یادگیری و آموزش</small></a><a href="' + esc(BASE + "products/planner/") + '"><b>Planner</b><small>برنامه‌ریزی شخصی</small></a></div><p class="field-hint">اتصال داده‌های هر محصول به هویت مرکزی در مرحلهٔ یکپارچه‌سازی اختصاصی همان محصول انجام می‌شود.</p></section>' +
