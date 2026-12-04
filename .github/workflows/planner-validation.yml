@@ -1,0 +1,114 @@
+name: Validate LOGOStik Planner
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "products/planner/**"
+      - ".github/workflows/planner-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  planner-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check products/planner/planner.js
+      - name: Smoke-test application views
+        run: |
+          node <<'NODE'
+          const vm = require('node:vm');
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const js = fs.readFileSync('products/planner/planner.js', 'utf8');
+          const listeners = {};
+          const app = { innerHTML: '' };
+          const quickExtra = { innerHTML: '' };
+          const quickDialog = {
+            open: false,
+            querySelector: () => ({ value: '' }),
+            showModal() { this.open = true; },
+            close() { this.open = false; }
+          };
+          const today = new Date().toISOString();
+          const seed = {
+            version: 2,
+            profile: { name: 'تست', employment: 'no', studyStatus: 'no', sportStatus: 'no' },
+            theme: 'dark', tasks: [], accounts: [{ id: 'cash', name: 'کیف پول نقد', initialBalance: 0 }],
+            transactions: [], budgets: [], debts: [], jobs: [], shifts: [], leaves: [],
+            studyProfile: null, subjects: [], assignments: [], exams: [], studySessions: [],
+            sportProfile: null, workouts: [], exerciseLogs: [], habits: [], habitLogs: {},
+            goals: [], createdAt: today
+          };
+          const document = {
+            getElementById(id) {
+              if (id === 'app') return app;
+              if (id === 'quickDialog') return quickDialog;
+              if (id === 'quickExtraFields') return quickExtra;
+              return null;
+            },
+            querySelector() { return null; },
+            addEventListener(name, fn) { (listeners[name] ||= []).push(fn); },
+            documentElement: { setAttribute() {} }
+          };
+          const context = {
+            document, window: { scrollTo() {}, addEventListener() {} }, navigator: {},
+            localStorage: { getItem: () => JSON.stringify(seed), setItem() {}, removeItem() {} },
+            console, Intl, Date, Math, Number, String, Object, Array, JSON, RegExp,
+            alert() {}, confirm: () => true, prompt: () => null,
+            crypto: { randomUUID: () => 'test-id' },
+            HTMLFormElement: function HTMLFormElement() {},
+            FormData: function FormData() {},
+            Blob: function Blob() {},
+            URL: { createObjectURL() {}, revokeObjectURL() {} }
+          };
+          vm.runInNewContext(js, context, { timeout: 5000 });
+          assert.match(app.innerHTML, /سلام تست/);
+          const views = ['home', 'planning', 'more', 'jobs', 'finance', 'study', 'health', 'goals', 'analytics', 'settings'];
+          for (const view of views) {
+            const target = {
+              closest(selector) {
+                if (selector === '[data-view]') return { getAttribute: () => view };
+                return null;
+              }
+            };
+            for (const listener of listeners.click || []) listener({ target });
+            assert.ok(app.innerHTML.length > 100, 'Empty view: ' + view);
+          }
+          assert.match(app.innerHTML, /تنظیمات/);
+          console.log('All Planner view smoke tests passed.');
+          NODE
+      - name: Validate HTML, entry point and PWA scope
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import json
+          class Parser(HTMLParser):
+              pass
+          root = Path('.')
+          home = (root / 'index.html').read_text(encoding='utf-8')
+          planner = (root / 'products/planner/index.html').read_text(encoding='utf-8')
+          for content in [home, planner]:
+              Parser().feed(content)
+          manifest = json.loads((root / 'products/planner/manifest.webmanifest').read_text(encoding='utf-8'))
+          assert 'id="planner" href="./products/planner/"' in home
+          assert 'id="academy" href="./products/academy/"' in home
+          assert manifest['start_url'] == '/Logos/products/planner/'
+          assert manifest['scope'] == '/Logos/products/planner/'
+          for name in ['planner.css', 'planner.js', 'manifest.webmanifest', 'sw.js']:
+              assert (root / 'products/planner' / name).is_file(), name
+          sw = (root / 'products/planner/sw.js').read_text(encoding='utf-8')
+          assert '/Logos/products/planner/' in sw
+          print('HTML, independent routes, PWA manifest and service worker validated.')
+          PY
+      - name: Check patch whitespace
+        run: git diff --check
