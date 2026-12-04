@@ -17,7 +17,7 @@ const tables = ["profiles","user_roles","onboarding_drafts","student_profiles","
 check("GitHub Pages 404 fallback establishes the /Logos base path", fallback.includes("LOGOSTIK_BASE_PATH") && fallback.includes("/Logos/"));
 check("All identity routes are recognized", routes.every(route => app.includes('"' + route + '"')));
 check("Email/password sign-in and signup are implemented", app.includes("signInWithPassword") && app.includes("auth.signUp"));
-check("Google OAuth uses an absolute callback URL", app.includes('provider: "google"') && app.includes("urlFor(\\"auth/callback\\")") && app.includes("new URL(BASE"));
+check("Google OAuth uses an absolute callback URL", app.includes('provider: "google"') && app.includes(`urlFor("auth/callback")`) && app.includes("new URL(BASE"));
 check("Password recovery and update use Supabase Auth", app.includes("resetPasswordForEmail") && app.includes("auth.updateUser"));
 check("Email verification and resend are implemented", app.includes('auth.resend({ type: "signup"'));
 check("Onboarding draft is persisted through a server RPC", app.includes("save_onboarding_draft") && app.includes("complete_onboarding"));
