@@ -796,51 +796,83 @@
     html[data-theme="light"] .product-priority .status { color: #80540B; }
 
   
-    /* Flashlight theme switch: its beam points into the header strip when light mode is on. */
-    .theme-toggle { position: relative; isolation: isolate; overflow: visible; }
+    /* Minimal downward projector theme switch: state follows the actual theme button. */
     .theme-toggle-icon {
       position: relative;
+      isolation: isolate;
       overflow: visible;
       background: transparent !important;
-      color: #9aa8c3;
-      transition: color 260ms ease, filter 260ms ease, transform 260ms ease;
+      color: #aab4c5;
+      transform: none !important;
+      filter: none;
+      transition: color 340ms ease, filter 340ms ease;
     }
-    .flashlight-svg { display: block; width: 25px; height: 25px; overflow: visible; }
-    .flashlight-svg path { vector-effect: non-scaling-stroke; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
-    .flashlight-lens { fill: #66748f; }
-    .flashlight-body { fill: #263650; }
-    .flashlight-grip, .flashlight-base { fill: none; stroke: #91a0ba !important; }
-    .theme-toggle-icon::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      left: 50%;
-      bottom: 21px;
-      width: 44px;
-      height: 36px;
-      transform: translateX(-50%);
-      clip-path: polygon(43% 100%, 0 0, 100% 0, 57% 100%);
-      background: linear-gradient(to top, rgba(255,218,132,0), rgba(255,218,132,0));
+    .projector-svg {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 25px;
+      height: 28px;
+      overflow: visible;
+    }
+    .projector-svg path {
+      vector-effect: non-scaling-stroke;
+      stroke: currentColor;
+      stroke-width: 1.15;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      transition: fill 340ms ease, stroke 340ms ease, opacity 340ms ease, filter 340ms ease;
+    }
+    .projector-top { fill: #596477; stroke: #8490a2; }
+    .projector-top-detail { fill: none; stroke: #aab4c5; stroke-width: 1.1; }
+    .projector-body { fill: #8994a5; stroke: #c0c8d3; }
+    .projector-side { fill: #687487; stroke: #8e9aac; }
+    .projector-neck { fill: #4a5669; stroke: #7d899b; }
+    .projector-lens { fill: #263247; stroke: #8995a8; }
+    .projector-beam {
+      fill: #cfe0ff;
+      stroke: none !important;
       opacity: 0;
       filter: blur(2px);
-      transition: opacity 300ms ease, background 300ms ease;
-      pointer-events: none;
+      transform-origin: 50% 26px;
+      transition: opacity 360ms ease, filter 360ms ease;
     }
-    html[data-theme="light"] .theme-toggle-icon {
-      color: #f0b84f;
-      filter: drop-shadow(0 0 5px rgba(255,190,75,.65));
+    .theme-toggle-icon[data-lit="true"] {
+      filter: drop-shadow(0 0 3px rgba(174,207,255,.25));
     }
-    html[data-theme="light"] .flashlight-lens { fill: #ffe4a3; }
-    html[data-theme="light"] .flashlight-body { fill: #52617b; }
-    html[data-theme="light"] .theme-toggle-icon::before {
-      opacity: 1;
-      background: linear-gradient(to top, rgba(255,211,119,.08), rgba(255,211,119,.42));
+    .theme-toggle-icon[data-lit="true"] .projector-body {
+      fill: #b6c4d8;
+      stroke: #e0e8f4;
+      transition-delay: 65ms;
     }
-    html[data-theme="light"] .site-header {
-      box-shadow: 0 3px 24px rgba(235,177,73,.12), inset 0 1px 0 rgba(255,255,255,.55);
+    .theme-toggle-icon[data-lit="true"] .projector-side {
+      fill: #8293ad;
+      stroke: #b8c8df;
+      transition-delay: 65ms;
+    }
+    .theme-toggle-icon[data-lit="true"] .projector-lens {
+      fill: #eaf4ff;
+      stroke: #fff;
+      filter: drop-shadow(0 0 3px rgba(191,222,255,.9));
+    }
+    .theme-toggle-icon[data-lit="true"] .projector-beam {
+      opacity: .68;
+      filter: blur(1.5px);
+    }
+    html[data-theme="light"] .theme-toggle-icon[data-lit="true"] {
+      filter: drop-shadow(0 0 3px rgba(238,183,83,.32));
+    }
+    html[data-theme="light"] .theme-toggle-icon[data-lit="true"] .projector-lens {
+      fill: #fff0c4;
+      stroke: #ffe0a0;
+      filter: drop-shadow(0 0 3px rgba(255,196,91,.85));
+    }
+    html[data-theme="light"] .theme-toggle-icon[data-lit="true"] .projector-beam {
+      fill: #ffd98c;
+      opacity: .58;
     }
     @media (prefers-reduced-motion: reduce) {
-      .theme-toggle-icon, .theme-toggle-icon::before { transition: none !important; }
+      .theme-toggle-icon, .projector-svg path { transition: none !important; }
     }
 
 
