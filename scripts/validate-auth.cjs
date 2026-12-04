@@ -42,6 +42,7 @@ check("Avatar bucket is private and size/MIME limited", migration.includes("valu
 check("Auth page loads public configuration without embedding secrets", config.includes('url: ""') && config.includes('publishableKey: ""') && !config.includes("sb_secret_"));
 check("GitHub Pages deployment reads only repository variables", pages.includes("vars.SUPABASE_URL") && pages.includes("vars.SUPABASE_PUBLISHABLE_KEY"));
 check("Frontend build rejects private Supabase keys, including legacy service_role JWTs", publicConfigGenerator.includes('payload.role === "anon"') && publicConfigGenerator.includes("Refusing to expose a private Supabase key"));
+check("Auth respects the existing site-wide logos-theme preference", app.includes('localStorage.getItem("logos-theme")'));
 check("Auth interface supports RTL, responsive layout and reduced motion", css.includes("dir") || fallback.includes('dir="rtl"'));
 check("Auth interface includes mobile and reduced-motion styles", css.includes("@media(max-width:600px)") && css.includes("prefers-reduced-motion"));
 let failed = 0;

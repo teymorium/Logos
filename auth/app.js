@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  try { document.documentElement.dataset.theme = localStorage.getItem("logos-theme") === "light" ? "light" : "dark"; } catch (_) { document.documentElement.dataset.theme = "dark"; }
   const BASE = window.LOGOSTIK_BASE_PATH || "/";
   const ROUTES = new Set([
     "login", "register", "forgot-password", "reset-password", "verify-email",
