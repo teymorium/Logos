@@ -12,3 +12,8 @@ html[data-theme=light]{color-scheme:light;--bg:#f4f6fa;--bg-2:#edf1f7;--surface:
 @media(max-width:720px){.more-grid{grid-template-columns:1fr}.conditional-block{padding:13px}.quick-dialog .form-grid{grid-template-columns:1fr}.mobile-nav .nav-item:nth-child(3){position:relative;transform:translateY(-8px);min-height:60px;border:1px solid rgba(234,184,91,.35);border-radius:16px;background:linear-gradient(145deg,rgba(234,184,91,.23),rgba(234,184,91,.08));color:var(--gold-2);box-shadow:0 7px 22px rgba(234,184,91,.12)}.mobile-nav .nav-item:nth-child(3) .nav-icon{font-size:22px;color:var(--gold)}}
 
 .demo-toggle{display:flex;align-items:flex-start;gap:10px;margin:17px 0;padding:13px;border:1px dashed var(--line-2);border-radius:13px;background:var(--surface-2)}.demo-toggle input{width:18px;height:18px;margin-top:3px;accent-color:var(--gold)}.demo-toggle span{display:grid;gap:2px}.demo-toggle b{font-size:11px;color:var(--text)}.demo-toggle small{font-size:9px;color:var(--muted-2)}.habit-progress{height:4px;margin-top:5px;width:min(180px,55vw)}
+
+/* Central LOGOStik identity entry. Planner data remains device-local until its API migration. */
+.planner-account-link{white-space:nowrap;min-height:39px;padding:7px 12px;border-color:rgba(234,184,91,.34);color:var(--gold-2);background:var(--surface-2)}
+.planner-onboarding-account{display:inline-flex;margin-inline-start:6px;color:var(--gold-2);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.planner-account-link{min-height:36px;padding:6px 9px;font-size:10px}.header-tools{gap:6px}}
