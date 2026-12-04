@@ -10,12 +10,17 @@ const fallback = read("404.html");
 const config = read("auth/config.runtime.js");
 const pages = read(".github/workflows/pages.yml");
 const publicConfigGenerator = read("scripts/generate-public-auth-config.cjs");
+const routeTemplate = read("auth/route-template.html");
+const routeGenerator = read("scripts/generate-static-auth-routes.cjs");
 const checks = [];
 const check = (name, ok) => checks.push([name, Boolean(ok)]);
 const routes = ["login","register","forgot-password","reset-password","verify-email","onboarding","account","account/profile","account/security","account/roles","account/settings","auth/callback"];
 const tables = ["profiles","user_roles","onboarding_drafts","student_profiles","teacher_profiles","university_profiles","parent_profiles","other_profiles","account_preferences","username_history","parent_child_links","teacher_verifications","audit_logs"];
 
 check("GitHub Pages 404 fallback establishes the /Logos base path", fallback.includes("LOGOSTIK_BASE_PATH") && fallback.includes("/Logos/"));
+check("Static auth route template establishes the same project base path", routeTemplate.includes("LOGOSTIK_BASE_PATH") && routeTemplate.includes("/Logos/"));
+check("All auth route folders are generated as real static index pages", routes.every(route => fs.existsSync(path.join(root, route, "index.html"))));
+check("Route generator uses the shared template and fixed route catalogue", routeGenerator.includes("auth/route-template.html") && routes.every(route => routeGenerator.includes('"'"'"'"' + route + '"'"'"'"')));
 check("All identity routes are recognized", routes.every(route => app.includes('"' + route + '"')));
 check("Email/password sign-in and signup are implemented", app.includes("signInWithPassword") && app.includes("auth.signUp"));
 check("Google OAuth uses an absolute callback URL", app.includes('provider: "google"') && app.includes(`urlFor("auth/callback")`) && app.includes("new URL("));

@@ -25,7 +25,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - name: Generate public authentication configuration
-        run: node scripts/generate-public-auth-config.cjs
+        run: |
+          node scripts/generate-public-auth-config.cjs
+          node scripts/generate-static-auth-routes.cjs
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}

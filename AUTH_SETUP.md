@@ -26,13 +26,14 @@ The Pages workflow writes \`auth/config.runtime.js\` into the deployment artifac
    - \`https://teymorium.github.io/Logos/reset-password/\`
    - \`https://teymorium.github.io/Logos/auth/callback/\`
    - \`https://teymorium.github.io/Logos/account/security/\`
+   - `https://teymorium.github.io/Logos/**` (recommended to allow query-string return paths and future account subroutes)
 4. Enable email confirmations. Configure a production SMTP provider before inviting real users; Supabase's default email service is rate-limited.
 5. Under **Authentication → Providers → Google**, enable Google and add the OAuth Client ID and Client Secret in the Supabase dashboard only. In Google Cloud, add the Supabase callback URL shown by the provider configuration (normally \`https://<project-ref>.supabase.co/auth/v1/callback\`) as an authorized redirect URI. Then add the site's callback URL above to Supabase's redirect allowlist.
 6. If users must link Google to an existing account, review and enable Supabase's **Manual Identity Linking** feature first. The frontend calls \`linkIdentity\`; it does not merge accounts based only on matching names or unverified email addresses.
 
 ## Routes and hosting
 
-The authentication application is served from \`404.html\` so static GitHub Pages can load clean-looking paths such as \`/Logos/login/\`, \`/Logos/register/\` and \`/Logos/account/\`. The base path is detected for the GitHub project site. Do not remove the root \`404.html\` fallback without replacing it with an equivalent static route strategy.
+The Pages build runs `scripts/generate-static-auth-routes.cjs` and creates a real `index.html` for every account route (for example `/Logos/login/`, `/Logos/register/`, `/Logos/account/` and `/Logos/auth/callback/`). These paths are static directory pages rather than server-side routes, so they do not depend on GitHub Pages returning the custom 404 document for known routes. The root `404.html` remains as a fallback for unknown paths. Both entry points detect the `/Logos/` project base path and use the same shared auth bundle.
 
 ## Security model
 

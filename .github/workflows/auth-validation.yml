@@ -7,6 +7,8 @@ on:
       - "auth/**"
       - "supabase/migrations/**"
       - "scripts/generate-public-auth-config.cjs"
+      - "scripts/generate-static-auth-routes.cjs"
+      - "auth/route-template.html"
       - "scripts/validate-auth.cjs"
       - "scripts/validate-academy.cjs"
       - "index.html"
@@ -21,6 +23,8 @@ on:
       - "auth/**"
       - "supabase/migrations/**"
       - "scripts/generate-public-auth-config.cjs"
+      - "scripts/generate-static-auth-routes.cjs"
+      - "auth/route-template.html"
       - "scripts/validate-auth.cjs"
       - "scripts/validate-academy.cjs"
       - "index.html"
@@ -43,8 +47,11 @@ jobs:
           node --check auth/app.js
           node --check auth/config.runtime.js
           node --check scripts/generate-public-auth-config.cjs
+          node --check scripts/generate-static-auth-routes.cjs
           node --check scripts/validate-auth.cjs
           node --check products/academy/academy.js
+      - name: Generate and verify static auth routes
+        run: node scripts/generate-static-auth-routes.cjs
       - name: Validate authentication contracts
         run: node scripts/validate-auth.cjs
       - name: Validate Academy regression checks
