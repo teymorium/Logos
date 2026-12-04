@@ -1539,3 +1539,27 @@ html[data-theme="light"] .ecosystem-card .card-icon.is-blue {
   border-color: #D5DEEC;
   background: #EAF0F9;
 }
+
+
+/* LOGOStik brand extension: retain the existing mark and append the new tik wordmark. */
+.brand-tik {
+  display: inline-block;
+  margin-inline-start: -10px;
+  color: var(--gold-soft);
+  font: 800 24px/1 Arial, sans-serif;
+  letter-spacing: -.075em;
+  text-shadow: 0 0 18px rgba(242,184,75,.16);
+}
+.footer-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-brand-wrap .brand-tik {
+  margin-inline-start: -8px;
+  font-size: 32px;
+}
+@media (max-width: 700px) {
+  .brand-tik { font-size: 21px; }
+  .footer-brand-wrap .brand-tik { font-size: 28px; }
+}
