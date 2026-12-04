@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="محیط برنامه‌ریز زندگی و مدیریت مالی LOGOStik">
+  <title>برنامه‌ریز زندگی و مدیریت مالی | LOGOStik</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../../app-icon-192.png">
+  <link rel="stylesheet" href="./planner.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="ناوبری نرم‌افزار">
+      <a class="app-brand" href="../../" aria-label="بازگشت به سایت LOGOStik">
+        <span class="brand-mark">L<span>.</span></span>
+        <span class="brand-copy"><strong>LOGOStik</strong><small>PERSONAL WORKSPACE</small></span>
+      </a>
+      <p class="sidebar-label">فضای کاری</p>
+      <nav class="app-nav">
+        <button class="nav-item is-active" type="button" data-view="dashboard" aria-current="page"><span class="nav-icon">⌂</span><span>داشبورد</span></button>
+        <p class="nav-group-label">مدیریت مالی</p>
+        <button class="nav-item" type="button" data-view="finance"><span class="nav-icon">◫</span><span>نمای کلی مالی</span></button>
+        <button class="nav-item" type="button" data-view="accounts"><span class="nav-icon">▤</span><span>حساب‌ها</span></button>
+        <button class="nav-item" type="button" data-view="transactions"><span class="nav-icon">⇄</span><span>تراکنش‌ها</span></button>
+        <p class="nav-group-label">مدیریت زندگی</p>
+        <button class="nav-item" type="button" data-view="planning"><span class="nav-icon">▦</span><span>برنامه‌ریزی روزانه</span></button>
+        <button class="nav-item" type="button" data-view="goals"><span class="nav-icon">◎</span><span>اهداف</span></button>
+        <button class="nav-item" type="button" data-view="habits"><span class="nav-icon">◷</span><span>پیگیری عادت‌ها</span></button>
+        <p class="nav-group-label">تحلیل و سیستم</p>
+        <button class="nav-item" type="button" data-view="reports"><span class="nav-icon">▥</span><span>گزارش‌ها</span></button>
+        <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span><span>تنظیمات</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-status"><span class="status-dot"></span><span>نسخه پایه محیط نرم‌افزار</span></div>
+        <a class="back-link" href="../../">← بازگشت به LOGOStik</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+          <div class="breadcrumb"><a href="../../">LOGOStik</a><span>/</span><strong>برنامه‌ریز</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-state"><i></i> محیط نمایشی</span>
+          <button class="theme-button" id="themeToggle" type="button" aria-label="فعال‌کردن حالت روشن" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">☼</span><span class="theme-label">حالت روشن</span></button>
+          <div class="avatar" aria-label="حساب کاربری نمایشی">L</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-heading">
+          <div><p class="eyebrow">PERSONAL COMMAND CENTER</p><h1 id="viewTitle">داشبورد</h1><p id="viewDescription">نمایی یکپارچه از مسیر مالی، برنامه روزانه و پیشرفت شخصی.</p></div>
+          <div class="date-chip"><span>وضعیت</span><strong>نسخه نمایشی</strong></div>
+        </section>
+
+        <div class="demo-banner" role="note">
+          <span class="demo-icon" aria-hidden="true">ⓘ</span>
+          <p><strong>اطلاعات نمونه و غیرواقعی</strong><span>این اعداد فقط برای نمایش رابط کاربری هستند و به هیچ حساب یا اطلاعات واقعی کاربر متصل نیستند.</span></p>
+        </div>
+
+        <section class="dashboard-view" id="dashboardView">
+          <div class="section-heading"><div><h2>خلاصه وضعیت</h2><p>نمای آزمایشی شاخص‌های اصلی</p></div><span class="section-tag">DEMO DATA</span></div>
+          <div class="metrics-grid">
+            <article class="metric-card metric-primary"><div class="metric-top"><span>موجودی کل نمونه</span><span class="metric-icon">◈</span></div><strong class="metric-value">۲۴٬۸۰۰٬۰۰۰ <small>ریال</small></strong><span class="metric-foot">عدد نمایشی، نه موجودی واقعی</span></article>
+            <article class="metric-card"><div class="metric-top"><span>ورودی این ماه</span><span class="metric-icon green">↙</span></div><strong class="metric-value">۸٬۵۰۰٬۰۰۰ <small>ریال</small></strong><span class="metric-foot">داده آزمایشی</span></article>
+            <article class="metric-card"><div class="metric-top"><span>خروجی این ماه</span><span class="metric-icon amber">↗</span></div><strong class="metric-value">۳٬۲۰۰٬۰۰۰ <small>ریال</small></strong><span class="metric-foot">داده آزمایشی</span></article>
+            <article class="metric-card"><div class="metric-top"><span>کارهای برنامه‌ریزی‌شده</span><span class="metric-icon blue">▦</span></div><strong class="metric-value">۰ <small>از ۰</small></strong><span class="metric-foot">هنوز برنامه‌ای ثبت نشده است</span></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel activity-panel">
+              <div class="panel-heading"><div><h2>فعالیت‌های اخیر</h2><p>جایگاه رویدادهای ثبت‌شده در آینده</p></div><span class="panel-mark">ACTIVITY</span></div>
+              <div class="empty-state"><span class="empty-symbol">⌁</span><strong>هنوز فعالیت واقعی ثبت نشده</strong><p>پس از طراحی و تأیید منطق ثبت اطلاعات، رویدادهای واقعی اینجا نمایش داده می‌شوند.</p></div>
+            </section>
+            <section class="panel shortcuts-panel">
+              <div class="panel-heading"><div><h2>دسترسی سریع</h2><p>رفتن به بخش‌های اصلی</p></div><span class="panel-mark">SHORTCUTS</span></div>
+              <div class="shortcut-list">
+                <button type="button" data-view="accounts"><span class="shortcut-icon">▤</span><span><strong>مدیریت حساب‌ها</strong><small>ساختار حساب‌ها و موجودی‌ها</small></span><b>←</b></button>
+                <button type="button" data-view="transactions"><span class="shortcut-icon">⇄</span><span><strong>تراکنش‌ها</strong><small>ورود به بخش ثبت و مشاهده</small></span><b>←</b></button>
+                <button type="button" data-view="planning"><span class="shortcut-icon">▦</span><span><strong>برنامه‌ریزی روزانه</strong><small>مدیریت کارها و زمان</small></span><b>←</b></button>
+                <button type="button" data-view="reports"><span class="shortcut-icon">▥</span><span><strong>گزارش‌ها</strong><small>نمای کلی تحلیل‌ها</small></span><b>←</b></button>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel roadmap-panel">
+            <div class="panel-heading"><div><h2>ساختار فضای کاری</h2><p>بخش‌های در نظر گرفته‌شده برای توسعه تدریجی محصول</p></div><span class="panel-mark">WORKSPACE MAP</span></div>
+            <div class="module-grid">
+              <div><span>01</span><strong>مدیریت مالی</strong><small>در انتظار بررسی فایل Excel</small></div>
+              <div><span>02</span><strong>حساب‌ها و تراکنش‌ها</strong><small>منطق نهایی هنوز تعریف نشده</small></div>
+              <div><span>03</span><strong>برنامه‌ریزی روزانه</strong><small>ساختار اولیه</small></div>
+              <div><span>04</span><strong>اهداف و عادت‌ها</strong><small>ساختار اولیه</small></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="placeholder-view" id="placeholderView" hidden>
+          <div class="placeholder-symbol" aria-hidden="true">⌘</div><p class="eyebrow">MODULE FOUNDATION</p>
+          <h2 id="placeholderTitle">این بخش در صف توسعه است</h2>
+          <p id="placeholderDescription">ساختار این بخش در محیط نرم‌افزار پیش‌بینی شده است. پیاده‌سازی رفتار آن پس از بررسی نیازمندی‌ها و فایل Excel انجام می‌شود.</p>
+          <span class="coming-soon">در حال آماده‌سازی · بدون منطق عملیاتی</span>
+        </section>
+        <footer class="app-footer"><span>LOGOStik / PERSONAL PLANNER</span><span>نسخه پایه رابط کاربری · بدون ذخیره‌سازی اطلاعات</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <script src="./planner.js" defer></script>
+</body>
+</html>
