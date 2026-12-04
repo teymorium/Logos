@@ -30,7 +30,7 @@
   const urlFor = path => {
     const parts = String(path || "").split("?");
     const clean = parts[0].split("/").filter(Boolean).join("/");
-    const target = new URL(clean ? BASE + clean + "/" : BASE, window.location.origin);
+    const target = new URL(!clean || clean === "home" ? BASE : BASE + clean + "/", window.location.origin);
     if (parts[1]) target.search = parts[1];
     return target.href;
   };
@@ -805,6 +805,10 @@
       const form = root.querySelector("#onboardStepForm");
       if (form) state.draft = Object.assign({}, state.draft, collectForm(form));
       state.draft.country_code = input.value.toUpperCase();
+      if (state.draft.role_profile) {
+        state.draft.role_profile.education_system_id = "";
+        state.draft.role_profile.grade_id = "";
+      }
       await loadSystems();
       await persistDraft();
     }
