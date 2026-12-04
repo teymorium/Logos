@@ -4,13 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080d19">
-  <title></title>
-  <style>
-    :root { color-scheme: dark; background: #080d19; }
-    * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; background: #080d19; }
-    body { min-height: 100vh; }
-  </style>
+  <meta name="description" content="آکادمی LOGOStik؛ محیط یادگیری و آموزش پنج رشته با مسیرهای درسی، تمرین و پیگیری پیشرفت.">
+  <link rel="icon" href="../../app-icon-192.png">
+  <link rel="preload" href="../../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./academy.css">
+  <title>آکادمی LOGOStik | یادگیری هوشمند</title>
 </head>
-<body></body>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="بازگشت به LOGOStik"><img src="../../logos-brand.webp" alt="LOGOStik"><span>ACADEMY</span></a>
+    <nav class="topnav" aria-label="ناوبری آکادمی">
+      <a href="#subjects">رشته‌ها</a><a href="#learning">مسیر یادگیری</a><a href="#workspace">فضای من</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر پوسته">◐</button>
+      <button class="profile-btn" id="profileButton" type="button"><span class="avatar">L</span><span id="profileLabel">فضای یادگیرنده</span><span>⌄</span></button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> LOGOSTIK / LEARNING SYSTEM</p>
+        <h1>دانش را <em>بفهم.</em><br>مسیرت را <em>بساز.</em></h1>
+        <p>یک فضای یکپارچه برای یادگیری عمیق، آموزش ساختارمند، تمرین و مشاهدهٔ پیشرفت؛ از اولین مفهوم تا تسلط.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#subjects">کاوش رشته‌ها <span>←</span></a><a class="quiet-link" href="#workspace">رفتن به فضای من</a></div>
+        <div class="hero-meta"><span><b>۰۵</b> رشتهٔ تخصصی</span><span><b id="courseCount">۰</b> دورهٔ نمونه</span><span><b id="progressPercent">۰٪</b> پیشرفت من</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="core"><span>LOGOS</span><b>آکادمی</b></div><i class="planet p1">∑</i><i class="planet p2">⚛</i><i class="planet p3">⌬</i><i class="planet p4">◇</i></div>
+    </section>
+
+    <section class="section" id="subjects">
+      <div class="section-head"><div><p class="eyebrow">01 / DISCOVER</p><h2>پنج جهان برای کشف کردن</h2><p>هر رشته، مسیر و محتوای تخصصی خودش را دارد؛ همه در یک تجربهٔ یکپارچه.</p></div><span class="section-index">01</span></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+
+    <section class="section learning-section" id="learning">
+      <div class="section-head"><div><p class="eyebrow">02 / YOUR JOURNEY</p><h2>یادگیری، قدم‌به‌قدم</h2><p>از انتخاب دوره تا مرور درس و سنجش آموخته‌ها.</p></div><span class="section-index">02</span></div>
+      <div class="journey-grid">
+        <article class="journey-card"><span class="step-no">01</span><div class="journey-icon">⌕</div><h3>انتخاب مسیر</h3><p>رشته و دورهٔ متناسب با هدف و سطح خودت را پیدا کن.</p></article>
+        <article class="journey-card"><span class="step-no">02</span><div class="journey-icon">▤</div><h3>یادگیری ساختارمند</h3><p>محتوا را در قالب فصل‌ها و درس‌های کوتاه دنبال کن.</p></article>
+        <article class="journey-card"><span class="step-no">03</span><div class="journey-icon">✎</div><h3>تمرین و سنجش</h3><p>با پرسش‌های چهارگزینه‌ای دانسته‌هایت را محک بزن.</p></article>
+        <article class="journey-card"><span class="step-no">04</span><div class="journey-icon">↗</div><h3>مشاهدهٔ پیشرفت</h3><p>درس‌های تکمیل‌شده و نتیجهٔ تمرین‌ها را مرور کن.</p></article>
+      </div>
+    </section>
+
+    <section class="workspace section" id="workspace">
+      <div class="section-head"><div><p class="eyebrow">03 / MY WORKSPACE</p><h2>فضای یادگیری من</h2><p>نمای کلی دوره‌ها، فعالیت‌ها و ابزارهای نقش انتخاب‌شده.</p></div><span class="section-index">03</span></div>
+      <div class="workspace-grid">
+        <div class="workspace-main">
+          <div class="panel panel-welcome"><div><span class="eyebrow">YOUR OVERVIEW</span><h3 id="welcomeTitle">خوش آمدی به مسیر یادگیری</h3><p id="welcomeText">یک رشته را انتخاب کن و اولین دوره‌ات را شروع کن.</p></div><div class="welcome-mark">L<span>+</span></div></div>
+          <div class="stats-grid"><article class="stat-card"><span>درس‌های تکمیل‌شده</span><b id="completedCount">۰</b><small>در این مرورگر</small></article><article class="stat-card"><span>آزمون‌های انجام‌شده</span><b id="quizCount">۰</b><small>نتایج ذخیره‌شده</small></article><article class="stat-card"><span>دوره‌های من</span><b id="enrolledCount">۰</b><small>ثبت‌نام نمایشی</small></article></div>
+          <div class="panel"><div class="panel-head"><div><span class="eyebrow">CONTINUE LEARNING</span><h3>ادامهٔ یادگیری</h3></div><a href="#subjects">مشاهدهٔ همه ←</a></div><div id="continueList" class="continue-list"><p class="empty-state">هنوز درسی شروع نشده است. از یکی از رشته‌ها آغاز کن.</p></div></div>
+        </div>
+        <aside class="workspace-side">
+          <div class="panel role-panel"><span class="eyebrow">WORKSPACE MODE</span><h3>نقش فضای کار</h3><p>برای مشاهدهٔ امکانات هر نقش، حالت نمایشی را تغییر بده.</p><div class="role-switch" role="group" aria-label="انتخاب نقش"><button type="button" data-role="student" class="active">یادگیرنده</button><button type="button" data-role="teacher">مدرس</button><button type="button" data-role="admin">مدیر</button></div><div id="roleTools" class="role-tools"></div><small class="demo-note">این انتخاب فقط نمایشی است و احراز هویت یا سطح دسترسی امن ایجاد نمی‌کند.</small></div>
+          <div class="panel quick-panel"><span class="eyebrow">QUICK ACCESS</span><h3>دسترسی سریع</h3><button class="quick-link" data-action="browse">⌕ <span>یافتن یک دوره</span><b>←</b></button><button class="quick-link" data-action="progress">◷ <span>گزارش پیشرفت</span><b>←</b></button><button class="quick-link" data-action="reset">↺ <span>بازنشانی دادهٔ نمایشی</span><b>←</b></button></div>
+        </aside>
+      </div>
+    </section>
+    <footer class="footer"><a href="../../">← بازگشت به وب‌سایت LOGOStik</a><span>LEARN / TEACH / GROW</span><span>نسخهٔ نمایشی محلی آکادمی</span></footer>
+  </main>
+
+  <dialog class="modal" id="appModal"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">ACADEMY</span><h2 id="modalTitle"></h2></div><button class="icon-btn" id="modalClose" type="button" aria-label="بستن">×</button></div><div id="modalBody" class="modal-body"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./academy.js" defer></script>
+</body>
 </html>
