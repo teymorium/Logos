@@ -21,7 +21,7 @@ const tables = ["profiles","user_roles","onboarding_drafts","student_profiles","
 check("GitHub Pages 404 fallback establishes the /Logos base path", fallback.includes("LOGOSTIK_BASE_PATH") && fallback.includes("/Logos/"));
 check("Static auth route template establishes the same project base path", routeTemplate.includes("LOGOSTIK_BASE_PATH") && routeTemplate.includes("/Logos/"));
 check("All auth route folders are generated as real static index pages", routes.every(route => fs.existsSync(path.join(root, route, "index.html"))));
-check("Route generator uses the shared template and fixed route catalogue", routeGenerator.includes("auth/route-template.html") && routes.every(route => routeGenerator.includes(JSON.stringify(route))));
+check("Route generator uses the shared template and fixed route catalogue", routeGenerator.includes('path.join(root, "auth", "route-template.html")') && routes.every(route => routeGenerator.includes(JSON.stringify(route))));
 check("All identity routes are recognized", routes.every(route => app.includes('"' + route + '"')));
 check("Email/password sign-in and signup are implemented", app.includes("signInWithPassword") && app.includes("auth.signUp"));
 check("Google OAuth uses an absolute callback URL", app.includes('provider: "google"') && app.includes(`urlFor("auth/callback")`) && app.includes("new URL("));
