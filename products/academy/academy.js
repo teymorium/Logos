@@ -99,13 +99,15 @@ openModal("مدیریت محتوای آموزشی",`<div style="display:flex;jus
 }
 function manageCourse(id){
 const c=getCourse(id);openModal("ساختار دوره · "+c.title,`<p class="notice">وضعیت فعلی: پیش‌نویس محلی. تغییرات فقط روی همین مرورگر ذخیره می‌شوند.</p><div class="course-grid">${c.chapters.map((ch,i)=>`<article class="course-card"><h3>${esc(ch.title)}</h3><p>${fa(ch.lessons.length)} درس</p><ul style="font-size:10px;color:var(--muted);padding-right:17px">${ch.lessons.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></article>`).join("")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="action-btn primary" id="addChapter">+ افزودن فصل</button><button class="action-btn" id="addLesson">+ افزودن درس</button></div>`,"TEACHER / EDITOR");$("#modalTitle").dataset.course=id;
-$("#addChapter").onclick=()=>addChapterForm(id);$("#addLesson").onclick=()=>addLessonForm(id);
+// Actions are delegated once at the document level to avoid reopening the same dialog twice.
 }
 function report(){
 const total=allCourses().reduce((n,c)=>n+c.chapters.reduce((m,ch)=>m+ch.lessons.length,0),0);
 openModal("گزارش پیشرفت",`<div class="stats-grid"><article class="stat-card"><span>کل درس‌ها</span><b>${fa(total)}</b></article><article class="stat-card"><span>تکمیل‌شده</span><b>${fa(state.completed.length)}</b></article><article class="stat-card"><span>آزمون‌ها</span><b>${fa(state.quizResults.length)}</b></article></div><p class="notice" style="margin-top:14px">این گزارش بر اساس داده‌های محلی همین مرورگر محاسبه شده است؛ گزارش‌گیری چندکاربره و تحلیلی نیازمند پایگاه داده است.</p>`,"LEARNING / ANALYTICS");
 }
 document.addEventListener("click",e=>{
+const editorAction=e.target.closest("#newCourse, #addChapter, #addLesson");
+if(editorAction){const courseId=$("#modalTitle").dataset.course;if(editorAction.id==="newCourse")createCourseForm();else if(editorAction.id==="addChapter")addChapterForm(courseId);else if(editorAction.id==="addLesson")addLessonForm(courseId);return}
 const subject=e.target.closest("[data-subject]");if(subject){browseSubject(subject.dataset.subject);return}
 const open=e.target.closest("[data-open-course]");if(open){openCourse(open.dataset.openCourse);return}
 const chapter=e.target.closest("[data-chapter]");if(chapter){activeChapter=Number(chapter.dataset.chapter);renderCourse(getCourse($("#modalTitle").dataset.course||activeCourseId));return}
@@ -126,10 +128,7 @@ renderCourse=function(c){activeCourseId=c.id;$("#modalTitle").dataset.course=c.i
 $("#modalClose").addEventListener("click",()=>$("#appModal").close());
 $("#themeToggle").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("logos-theme",next)}catch{}});
 $("#profileButton").addEventListener("click",()=>{$("#workspace").scrollIntoView({behavior:"smooth"})});
-$("#roleTools").addEventListener("click",()=>{});
-$("#workspace").addEventListener("click",e=>{if(e.target.id==="newCourse")createCourseForm()});
-$("#appModal").addEventListener("click",e=>{if(e.target.id==="newCourse")createCourseForm();if(e.target.id==="addChapter"){}if(e.target.id==="addLesson"){}});
-document.addEventListener("click",e=>{if(e.target.id==="newCourse")createCourseForm();if(e.target.id==="addChapter")addChapterForm($("#modalTitle").dataset.course);if(e.target.id==="addLesson")addLessonForm($("#modalTitle").dataset.course)});
+// Modal/editor actions are handled by the single delegated click listener above.
 try{const theme=localStorage.getItem("logos-theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}
 renderSubjects();stats();renderRole();
 })();
