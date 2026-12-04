@@ -43,7 +43,7 @@ $$;
 
 \ir ../supabase/migrations/20261204000100_logostik_identity.sql
 
-DO $
+DO $$
 DECLARE v_rls boolean; v_policy_count integer;
 BEGIN
   SELECT c.relrowsecurity INTO v_rls FROM pg_class c WHERE c.oid='storage.objects'::regclass;
@@ -52,7 +52,7 @@ BEGIN
     WHERE schemaname='storage' AND tablename='objects'
       AND policyname IN ('avatars_read_own','avatars_insert_own','avatars_update_own','avatars_delete_own');
   IF v_policy_count <> 4 THEN RAISE EXCEPTION 'Private avatar policies were not all created'; END IF;
-END $;
+END $$;
 
 INSERT INTO auth.users(id,email,email_confirmed_at)
 VALUES
@@ -90,11 +90,11 @@ BEGIN
 
   SELECT count(*) INTO v_count FROM public.onboarding_drafts WHERE user_id=auth.uid();
   IF v_count <> 0 THEN RAISE EXCEPTION 'Completed onboarding draft was not cleared'; END IF;
-END $;
+END $$;
 
 -- A second account cannot claim a case-variant of the first account's username or read its profile.
 SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
-DO $
+DO $$
 DECLARE v_available boolean; v_count integer;
 BEGIN
   SELECT public.check_username_available('TEST.STUDENT') INTO v_available;
@@ -102,7 +102,7 @@ BEGIN
   SELECT count(*) INTO v_count FROM public.profiles
     WHERE user_id='11111111-1111-4111-8111-111111111111';
   IF v_count <> 0 THEN RAISE EXCEPTION 'RLS exposed another user profile'; END IF;
-END $;
+END $$;
 SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 
 -- Direct table updates must fail for authenticated clients.
