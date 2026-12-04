@@ -118,3 +118,5 @@ jobs:
           PY
       - name: Check patch whitespace
         run: git diff --check
+
+# Trigger validation against the latest Planner source commit.
