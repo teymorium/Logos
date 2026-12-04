@@ -55,7 +55,9 @@ BEGIN
 END $;
 
 INSERT INTO auth.users(id,email,email_confirmed_at)
-VALUES ('11111111-1111-4111-8111-111111111111','ci-student@example.invalid',now());
+VALUES
+  ('11111111-1111-4111-8111-111111111111','ci-student@example.invalid',now()),
+  ('22222222-2222-4222-8222-222222222222','ci-second@example.invalid',now());
 
 SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 SET ROLE authenticated;
@@ -86,12 +88,22 @@ BEGIN
     WHERE user_id=auth.uid() AND role='student' AND status='active' AND is_primary;
   IF v_count <> 1 THEN RAISE EXCEPTION 'Initial role assignment failed'; END IF;
 
-  SELECT public.check_username_available('TEST.STUDENT') INTO v_available;
-  IF v_available THEN RAISE EXCEPTION 'Case-insensitive username check failed'; END IF;
-
   SELECT count(*) INTO v_count FROM public.onboarding_drafts WHERE user_id=auth.uid();
   IF v_count <> 0 THEN RAISE EXCEPTION 'Completed onboarding draft was not cleared'; END IF;
-END $$;
+END $;
+
+-- A second account cannot claim a case-variant of the first account's username or read its profile.
+SELECT set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',false);
+DO $
+DECLARE v_available boolean; v_count integer;
+BEGIN
+  SELECT public.check_username_available('TEST.STUDENT') INTO v_available;
+  IF v_available THEN RAISE EXCEPTION 'Case-insensitive username uniqueness failed for another user'; END IF;
+  SELECT count(*) INTO v_count FROM public.profiles
+    WHERE user_id='11111111-1111-4111-8111-111111111111';
+  IF v_count <> 0 THEN RAISE EXCEPTION 'RLS exposed another user profile'; END IF;
+END $;
+SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 
 -- Direct table updates must fail for authenticated clients.
 DO $$
