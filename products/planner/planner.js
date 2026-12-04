@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const KEY="logostik.planner.v1";
-const VERSION=1;
+const VERSION=2;
 const app=document.getElementById("app");
 const quickDialog=document.getElementById("quickDialog");
 const todayISO=function(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -147,20 +147,43 @@ function go(view){currentView=view;render();window.scrollTo({top:0,behavior:"aut
 function formData(form){return Object.fromEntries(new FormData(form).entries());}
 document.addEventListener("submit",function(event){
  const form=event.target;if(!(form instanceof HTMLFormElement))return;event.preventDefault();const d=formData(form);
- if(form.id==="onboardingForm"){state.profile={name:d.name.trim(),employment:d.employment,jobTitle:d.job.trim(),studyLevel:d.study.trim(),subjects:d.subjects.trim(),sport:d.sport.trim(),sportGoal:num(d.sportGoal),createdAt:new Date().toISOString()};save();currentView="home";render();return;}
- if(form.id==="taskForm"){state.tasks.push({id:newId(),title:d.title.trim(),date:d.date||todayISO(),priority:d.priority,category:d.category,done:false,createdAt:new Date().toISOString()});}
+ if(form.id==="onboardingForm"){const now=new Date().toISOString();state.profile={name:d.name.trim(),primaryGoal:d.primaryGoal,employment:d.employment,studyStatus:d.studyStatus,sportStatus:d.sportStatus,jobTitle:d.jobTitle||"",studyLevel:d.studyLevel||"",subjects:d.subjects||"",sport:d.sportType||"",createdAt:now};if(d.employment==="yes"&&d.jobTitle&&d.jobTitle.trim())state.jobs.push({id:newId(),title:d.jobTitle.trim(),type:d.jobType,payType:d.payType,amount:num(d.payAmount),hourlyRate:num(d.hourlyRate),days:d.workDays,start:d.workStart,end:d.workEnd,isShift:d.isShift==="yes",payday:num(d.payday),leaveAllowance:num(d.leaveAllowance),leaveUsed:num(d.leaveUsed),goal:d.jobGoal,active:true,createdAt:now});if(d.studyStatus!=="no"){state.studyProfile={status:d.studyStatus,level:d.studyLevel,field:d.studyField,institute:d.institute,term:d.studyTerm,weeklyTarget:num(d.weeklyStudyTarget),goal:d.studyGoal,focus:d.studyFocus,examDate:d.examDate||""};(d.subjects||"").split(/[،,]/).map(x=>x.trim()).filter(Boolean).forEach(name=>state.subjects.push({id:newId(),name,importance:"متوسط",weeklyTarget:2,color:"blue"}));if(d.examDate)state.exams.push({id:newId(),title:"آزمون مهم",subject:"عمومی",date:d.examDate});}if(d.sportStatus!=="no")state.sportProfile={goal:d.sportGoal,age:num(d.age),height:num(d.height),weight:num(d.weight),level:d.sportLevel,place:d.sportPlace,days:num(d.sportDays),minutes:num(d.sportMinutes),equipment:d.equipment,sportType:d.sportType,limitations:d.limitations};save();currentView="home";render();return;}
+ if(form.id==="taskForm"){state.tasks.push({id:newId(),title:d.title.trim(),description:d.description||"",date:d.date||todayISO(),time:d.time||"",priority:d.priority||"متوسط",category:d.category||"شخصی",repeat:d.repeat||"none",done:false,createdAt:new Date().toISOString()});}
  if(form.id==="transactionForm"||form.id==="quickForm"&&(d.kind==="income"||d.kind==="expense")){const direction=form.id==="quickForm"?d.kind:d.direction;state.transactions.push({id:newId(),title:d.title.trim(),amount:num(d.amount),direction:direction,accountId:d.accountId||state.accounts[0].id,date:d.date||todayISO(),category:d.category||"عمومی",createdAt:new Date().toISOString()});}
  if(form.id==="budgetForm"){const month=todayISO().slice(0,7);state.budgets=state.budgets.filter(function(b){return !(b.category===d.category&&b.month===month);});state.budgets.push({id:newId(),category:d.category,amount:num(d.amount),month:month});}
  if(form.id==="debtForm"){state.debts.push({id:newId(),kind:d.kind,title:d.title.trim(),amount:num(d.amount),dueDate:d.dueDate||"",createdAt:new Date().toISOString()});}
  if(form.id==="accountForm"){if(state.accounts.some(function(a){return a.name.toLowerCase()===d.name.trim().toLowerCase();})){alert("حسابی با این نام وجود دارد.");return;}state.accounts.push({id:newId(),name:d.name.trim(),initialBalance:num(d.initialBalance)});}
  if(form.id==="studyForm"){state.studySessions.push({id:newId(),subject:d.subject.trim(),date:d.date||todayISO(),minutes:num(d.minutes),questions:num(d.questions),pages:num(d.pages),note:d.note.trim(),createdAt:new Date().toISOString()});}
- if(form.id==="workoutForm"){state.workouts.push({id:newId(),type:d.type.trim(),minutes:num(d.minutes),date:d.date||todayISO(),note:d.note.trim(),createdAt:new Date().toISOString()});}
- if(form.id==="habitForm"){state.habits.push({id:newId(),title:d.title.trim(),frequency:d.frequency,createdAt:new Date().toISOString()});}
- if(form.id==="goalForm"){state.goals.push({id:newId(),title:d.title.trim(),target:Math.max(1,num(d.target)),current:num(d.current),unit:d.unit.trim()||"گام",note:d.note.trim(),createdAt:new Date().toISOString()});}
+ if(form.id==="workoutForm"){state.workouts.push({id:newId(),type:d.type.trim(),minutes:num(d.minutes),date:d.date||todayISO(),difficulty:d.difficulty||"متوسط",weight:num(d.weight),sets:num(d.sets),reps:num(d.reps),note:d.note.trim(),createdAt:new Date().toISOString()});}
+ if(form.id==="habitForm"){state.habits.push({id:newId(),title:d.title.trim(),frequency:d.frequency,weeklyTarget:num(d.weeklyTarget)||7,createdAt:new Date().toISOString()});}
+ if(form.id==="goalForm"){state.goals.push({id:newId(),title:d.title.trim(),category:d.category||"شخصی",target:Math.max(1,num(d.target)),current:num(d.current),unit:d.unit.trim()||"گام",date:d.date||"",note:d.note.trim(),milestones:[],createdAt:new Date().toISOString()});}
  if(form.id==="profileForm"){state.profile=Object.assign({},state.profile,{name:d.name.trim(),employment:d.employment,jobTitle:d.job.trim(),studyLevel:d.study.trim(),subjects:d.subjects.trim(),sport:d.sport.trim()});}
  if(form.id==="quickForm"&&d.kind==="task"){state.tasks.push({id:newId(),title:d.title.trim(),date:d.date||todayISO(),priority:"معمولی",category:"عمومی",done:false,createdAt:new Date().toISOString()});}
  save();if(form.id==="quickForm"&&quickDialog.open)quickDialog.close();render();
 });
+
+document.addEventListener("submit",function(event){
+ const form=event.target;if(!(form instanceof HTMLFormElement))return;
+ const d=Object.fromEntries(new FormData(form).entries()),now=new Date().toISOString();
+ if(form.id==="jobForm")state.jobs.push({id:newId(),title:d.title.trim(),type:d.type,payType:d.payType,amount:num(d.amount),hourlyRate:num(d.hourlyRate),payday:num(d.payday),start:d.start,end:d.end,days:d.days,isShift:d.isShift==="yes",leaveAllowance:num(d.leaveAllowance),leaveUsed:num(d.leaveUsed),goal:d.goal,active:true,createdAt:now});
+ if(form.id==="shiftForm"){const j=state.jobs.find(x=>x.id===d.jobId);if(!j){alert("ابتدا یک شغل تعریف کن.");return;}const p=d.start.split(":").map(Number),q=d.end.split(":").map(Number);let mins=q[0]*60+q[1]-p[0]*60-p[1];if(mins<0)mins+=1440;if(mins<=0||mins>960){alert("بازهٔ ساعت کاری باید معتبر و حداکثر ۱۶ ساعت باشد.");return;}state.shifts.push({id:newId(),jobId:d.jobId,date:d.date||todayISO(),shiftType:d.shiftType,start:d.start,end:d.end,hours:Math.round(mins/6)/10,createdAt:now});}
+ if(form.id==="leaveForm"){const j=state.jobs.find(x=>x.id===d.jobId),days=num(d.days);if(!j||!days){alert("شغل و تعداد روز معتبر لازم است.");return;}state.leaves.push({id:newId(),jobId:d.jobId,date:d.date||todayISO(),days,type:d.type,note:d.note||"",createdAt:now});if(d.type==="annual")j.leaveUsed=num(j.leaveUsed)+days;}
+ if(form.id==="subjectForm")state.subjects.push({id:newId(),name:d.name.trim(),importance:d.importance,weeklyTarget:num(d.weeklyTarget),color:d.color,note:d.note||"",createdAt:now});
+ if(form.id==="assignmentForm")state.assignments.push({id:newId(),title:d.title.trim(),subject:d.subject||"",date:d.date||"",done:false,createdAt:now});
+ if(form.id==="examForm")state.exams.push({id:newId(),title:d.title.trim(),subject:d.subject||"",date:d.date,createdAt:now});
+ if(form.id==="sportProfileForm")state.sportProfile={goal:d.goal,age:num(d.age),height:num(d.height),weight:num(d.weight),level:d.level,place:d.place,days:num(d.days),minutes:num(d.minutes),equipment:d.equipment,limitations:d.limitations};
+ if(form.id==="quickForm"&&["study","workout","habit","exam","subject","shift"].includes(d.kind)){
+  if(d.kind==="study")state.studySessions.push({id:newId(),subject:d.subject||d.title||"مطالعه",date:d.date||todayISO(),minutes:num(d.minutes),questions:num(d.questions),pages:num(d.pages),createdAt:now});
+  if(d.kind==="workout")state.workouts.push({id:newId(),type:d.type||d.title||"فعالیت ورزشی",minutes:num(d.minutes),date:d.date||todayISO(),createdAt:now});
+  if(d.kind==="habit")state.habits.push({id:newId(),title:d.title.trim(),frequency:d.frequency||"روزانه",weeklyTarget:7,createdAt:now});
+  if(d.kind==="exam")state.exams.push({id:newId(),title:d.title.trim(),subject:d.subject||"",date:d.date||todayISO(),createdAt:now});
+  if(d.kind==="subject")state.subjects.push({id:newId(),name:d.title.trim(),importance:"متوسط",weeklyTarget:2,createdAt:now});
+  if(d.kind==="shift"){const j=state.jobs[0];if(!j){alert("برای ثبت شیفت، ابتدا یک شغل بساز.");return;}state.shifts.push({id:newId(),jobId:j.id,date:d.date||todayISO(),shiftType:"عادی",start:d.start||j.start||"09:00",end:d.end||j.end||"17:00",hours:num(d.minutes)/60||8,createdAt:now});}
+  if(quickDialog.open)quickDialog.close();
+ }
+ if(["jobForm","shiftForm","leaveForm","subjectForm","assignmentForm","examForm","sportProfileForm"].includes(form.id)||form.id==="quickForm"){save();render();}
+});
+
 document.addEventListener("click",function(event){
  const viewBtn=event.target.closest("[data-view]");if(viewBtn){go(viewBtn.getAttribute("data-view"));return;}
  const btn=event.target.closest("[data-action]");if(!btn)return;const action=btn.getAttribute("data-action"),id=btn.getAttribute("data-id");
@@ -177,15 +200,70 @@ document.addEventListener("click",function(event){
  if(action==="delete-goal"){if(confirm("این هدف حذف شود؟"))state.goals=state.goals.filter(function(t){return t.id!==id;});}
  if(action==="goal-step"){const g=state.goals.find(function(x){return x.id===id;});if(g)g.current=Math.min(g.target,g.current+1);}
  if(action==="export-json"){download("logostik-planner-backup-"+todayISO()+".json",JSON.stringify(state,null,2),"application/json");return;}
- if(action==="export-csv"){const rows=[["date","direction","title","amount_irr","account","category"]].concat(state.transactions.map(function(t){const a=state.accounts.find(function(x){return x.id===t.accountId;});return [t.date,t.direction,t.title,t.amount,a?a.name:"",t.category||""];}));const csv="\uFEFF"+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");download("logostik-transactions-"+todayISO()+".csv",csv,"text/csv;charset=utf-8");return;}
+ if(action==="export-csv"){const rows=[["date","direction","title","amount_toman","account","category"]].concat(state.transactions.map(function(t){const a=state.accounts.find(function(x){return x.id===t.accountId;});return [t.date,t.direction,t.title,t.amount,a?a.name:"",t.category||""];}));const csv="\uFEFF"+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");download("logostik-transactions-"+todayISO()+".csv",csv,"text/csv;charset=utf-8");return;}
  if(action==="reset"){if(confirm("تمام داده‌های محلی این Planner پاک شوند؟ این کار برگشت‌پذیر نیست. پیش از ادامه، پشتیبان بگیر.")){localStorage.removeItem(KEY);state=emptyState();currentView="home";}render();return;}
  if(action==="delete-task"||action==="delete-transaction"||action==="delete-budget"||action==="delete-debt"||action==="delete-study"||action==="delete-workout"||action==="delete-goal"||action==="goal-step"){save();render();}
 });
+
+document.addEventListener("click",function(event){
+ const btn=event.target.closest("[data-action]");if(!btn)return;const id=btn.getAttribute("data-id"),action=btn.getAttribute("data-action");
+ if(action==="delete-subject")state.subjects=state.subjects.filter(x=>x.id!==id);
+ if(action==="delete-assignment")state.assignments=state.assignments.filter(x=>x.id!==id);
+ if(action==="delete-exam")state.exams=state.exams.filter(x=>x.id!==id);
+ if(action==="delete-shift")state.shifts=state.shifts.filter(x=>x.id!==id);
+ if(action==="delete-leave"){const l=state.leaves.find(x=>x.id===id);if(l&&l.type==="annual"){const j=state.jobs.find(x=>x.id===l.jobId);if(j)j.leaveUsed=Math.max(0,num(j.leaveUsed)-num(l.days));}state.leaves=state.leaves.filter(x=>x.id!==id);}
+ if(action==="delete-job"){if(confirm("این شغل و سوابق وابسته حذف شوند؟")){state.jobs=state.jobs.filter(x=>x.id!==id);state.shifts=state.shifts.filter(x=>x.jobId!==id);state.leaves=state.leaves.filter(x=>x.jobId!==id);}}
+ if(action==="toggle-job"){const j=state.jobs.find(x=>x.id===id);if(j)j.active=j.active===false;}
+ if(action==="edit-job"){const j=state.jobs.find(x=>x.id===id);if(j){const title=prompt("عنوان شغل",j.title);if(title!==null&&title.trim())j.title=title.trim();const amount=prompt("مبلغ پایه به تومان",String(j.amount||0));if(amount!==null&&Number.isFinite(Number(amount))&&Number(amount)>=0)j.amount=Number(amount);}}
+ if(action==="exercise-done"||action==="exercise-hard"||action==="exercise-pain"||action==="exercise-alt"){
+  const gym=state.sportProfile&&state.sportProfile.place==="باشگاه",moves=gym?["پرس سینه دستگاه","لت‌پول‌دان","پرس پا","پشت پا دستگاه","Dead Bug"]:["اسکات وزن بدن","شنا روی دیوار یا سطح بلند","پل باسن","Bird-Dog","پلانک کوتاه"];
+  const alternatives=["پل باسن","شنا روی دیوار","Dead Bug","اسکات به صندلی","Bird-Dog"],exercise=moves[Number(id)]||"حرکت",feedback=action==="exercise-done"?"انجام شد":action==="exercise-hard"?"سخت بود":action==="exercise-pain"?"درد داشتم":"جایگزین انتخاب شد";
+  if(action==="exercise-pain")alert("تمرین را متوقف کن و آن حرکت را ادامه نده. اگر درد شدید، ناگهانی یا ادامه‌دار است، برای ارزیابی با پزشک یا متخصص سلامت مشورت کن.");
+  if(action==="exercise-hard")alert("برای نوبت بعد، نسخهٔ ساده‌تر یا تکرار و ست کمتر را انتخاب کن.");
+  if(action==="exercise-alt")alert("جایگزین پیشنهادی: "+alternatives[Number(id)]+". اگر جایگزین هم درد ایجاد کرد، تمرین را متوقف کن.");
+  state.exerciseLogs.push({id:newId(),exercise,feedback,date:todayISO(),createdAt:new Date().toISOString()});
+  if(action==="exercise-done")state.workouts.push({id:newId(),type:exercise,minutes:num(state.sportProfile&&state.sportProfile.minutes)||30,date:todayISO(),difficulty:"ثبت‌شده",note:"ثبت از برنامه تمرینی",createdAt:new Date().toISOString()});
+  save();render();
+ }
+ if(action.startsWith("delete-")||action==="toggle-job"||action==="edit-job"){save();render();}
+});
+
 document.addEventListener("change",function(event){
  const el=event.target;if(el.matches('[data-action="toggle-task"]')){const t=state.tasks.find(function(x){return x.id===el.dataset.id;});if(t)t.done=el.checked;save();render();}
  if(el.matches('[data-action="toggle-habit"]')){const day=todayISO();state.habitLogs[day]=state.habitLogs[day]||[];if(el.checked){if(!state.habitLogs[day].includes(el.dataset.id))state.habitLogs[day].push(el.dataset.id);}else state.habitLogs[day]=state.habitLogs[day].filter(function(x){return x!==el.dataset.id;});save();render();}
  if(el.id==="backupInput"&&el.files&&el.files[0]){const file=el.files[0],reader=new FileReader();reader.onload=function(){try{const incoming=JSON.parse(reader.result);if(!incoming||incoming.version!==VERSION||!incoming.profile||!Array.isArray(incoming.tasks)||!Array.isArray(incoming.transactions)||!Array.isArray(incoming.accounts)||!Array.isArray(incoming.budgets)||!Array.isArray(incoming.debts))throw new Error("ساختار پشتیبان معتبر نیست");if(confirm("با بازیابی این فایل، اطلاعات فعلی این Planner جایگزین می‌شوند. ادامه می‌دهی؟")){state=Object.assign(emptyState(),incoming);if(!state.accounts.length)state.accounts.push({id:"cash",name:"پول نقد",initialBalance:0});save();currentView="home";render();}}catch(e){alert("فایل انتخاب‌شده پشتیبان معتبر LOGOStik Planner نیست.");}el.value="";};reader.readAsText(file);}
 });
+
+document.addEventListener("change",function(event){
+ const el=event.target;
+ const toggles={employmentStatus:"jobSetup",studyStatus:"studySetup",sportStatus:"sportSetup"};
+ if(toggles[el.id]){const box=document.getElementById(toggles[el.id]);if(box){const show=el.id==="employmentStatus"?el.value==="yes":el.value!=="no";box.hidden=!show;box.classList.toggle("is-visible",show);}}
+ if(el.matches('[data-action="toggle-assignment"]')){const a=state.assignments.find(x=>x.id===el.dataset.id);if(a)a.done=el.checked;save();render();}
+ if(el.matches('[data-action="archive-habit"]')){const h=state.habits.find(x=>x.id===el.dataset.id);if(h)h.archived=el.checked;save();render();}
+});
+
+
+const quickExtra=document.getElementById("quickExtraFields");
+function updateQuickFields(kind){
+ if(!quickExtra)return;
+ const accountOptions=state.accounts.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join("");
+ const fields={
+  task:'<label class="field"><span>دسته‌بندی</span><select name="category"><option>شخصی</option><option>شغلی</option><option>مالی</option><option>تحصیلی</option><option>ورزشی</option></select></label>',
+  expense:'<label class="field"><span>حساب</span><select name="accountId">'+accountOptions+'</select></label><label class="field"><span>دسته‌بندی</span><select name="category"><option>خوراک</option><option>رفت‌وآمد</option><option>مسکن</option><option>آموزش</option><option>ورزش</option><option>درمان</option><option>تفریح</option><option>خرید</option><option>قبوض</option><option>سایر</option></select></label>',
+  income:'<label class="field"><span>حساب</span><select name="accountId">'+accountOptions+'</select></label><label class="field"><span>دسته‌بندی</span><select name="category"><option>درآمد شغلی</option><option>پروژه</option><option>سایر</option></select></label>',
+  study:'<label class="field"><span>درس</span><input name="subject"></label><label class="field"><span>مدت مطالعه (دقیقه)</span><input name="minutes" type="number" min="0" value="30"></label><label class="field"><span>تعداد سؤال</span><input name="questions" type="number" min="0" value="0"></label><label class="field"><span>صفحات</span><input name="pages" type="number" min="0" value="0"></label>',
+  workout:'<label class="field"><span>نوع تمرین</span><input name="type"></label><label class="field"><span>مدت (دقیقه)</span><input name="minutes" type="number" min="0" value="30"></label>',
+  habit:'<label class="field"><span>تناوب</span><select name="frequency"><option>روزانه</option><option>روزهای کاری</option><option>هفتگی</option></select></label>',
+  shift:'<label class="field"><span>شروع</span><input name="start" type="time"></label><label class="field"><span>پایان</span><input name="end" type="time"></label><label class="field"><span>مدت (دقیقه)</span><input name="minutes" type="number" min="0" value="480"></label>',
+  subject:'<label class="field"><span>نام درس</span><input name="title" maxlength="70"></label>',
+  exam:'<label class="field"><span>درس</span><input name="subject" maxlength="70"></label>'
+ };
+ quickExtra.innerHTML=fields[kind]||"";
+ const amount=document.querySelector(".amount-field");if(amount)amount.hidden=!["income","expense"].includes(kind);
+ const title=document.querySelector("#quickForm [name=title]");if(title){const hide=["study","workout","subject"].includes(kind);title.closest(".field").hidden=hide;title.required=!hide;}
+}
+if(quickExtra){const kind=document.querySelector("#quickForm [name=kind]");updateQuickFields(kind?kind.value:"task");}
+
 function download(filename,content,type){const blob=new Blob([content],{type:type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js",{scope:"/Logos/products/planner/"}).catch(function(e){console.warn("Planner offline support unavailable",e);});});}

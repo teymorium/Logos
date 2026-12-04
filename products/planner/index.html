@@ -25,9 +25,9 @@
         <div><span class="eyebrow">QUICK CAPTURE</span><h2 id="quickTitle">ثبت سریع</h2></div>
         <button class="icon-button" type="button" data-action="close-quick" aria-label="بستن">×</button>
       </div>
-      <label class="field"><span>نوع ثبت</span><select name="kind"><option value="task">کار جدید</option><option value="income">درآمد</option><option value="expense">هزینه</option></select></label>
-      <label class="field"><span>عنوان یا دلیل</span><input name="title" required maxlength="120" placeholder="مثلاً مطالعه فصل دوم"></label>
-      <label class="field amount-field"><span>مبلغ (ریال، برای درآمد یا هزینه)</span><input name="amount" inputmode="numeric" min="0" type="number" placeholder="۰"></label>
+      <label class="field"><span>نوع ثبت</span><select name="kind"><option value="task">کار جدید</option><option value="expense">هزینه</option><option value="income">درآمد</option><option value="study">جلسهٔ مطالعه</option><option value="workout">تمرین ورزشی</option><option value="habit">عادت</option><option value="shift">شیفت کاری</option><option value="subject">درس</option><option value="exam">امتحان</option></select></label>
+      <label class="field"><span>عنوان یا دلیل</span><input name="title" maxlength="120" placeholder="مثلاً مطالعه فصل دوم"></label>
+      <label class="field amount-field" hidden><span>مبلغ (تومان)</span><input name="amount" inputmode="numeric" min="0" type="number" placeholder="۰"></label><div class="form-grid" id="quickExtraFields"></div>
       <label class="field"><span>تاریخ</span><input name="date" type="date"></label>
       <div class="dialog-actions"><button class="button button-quiet" type="button" data-action="close-quick">انصراف</button><button class="button button-primary" type="submit">ثبت اطلاعات</button></div>
       <p class="form-hint">اطلاعات فقط در همین مرورگر ذخیره می‌شود.</p>
