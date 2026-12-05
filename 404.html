@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <title>حساب کاربری LOGOStik</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var isProjectSite = window.location.hostname === "teymorium.github.io" && path.indexOf("/Logos/") === 0;
+      var base = isProjectSite ? "/Logos/" : "/";
+      window.LOGOSTIK_BASE_PATH = base;
+      var node = document.createElement("base");
+      node.href = window.location.origin + base;
+      document.head.appendChild(node);
+    })();
+  </script>
+  <link rel="stylesheet" href="auth/auth.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script defer src="auth/config.runtime.js"></script>
+  <script defer src="auth/app.js"></script>
+</head>
+<body>
+  <main id="auth-app" aria-live="polite">
+    <div class="auth-loading"><span class="auth-spinner"></span><p>در حال آماده‌سازی حساب LOGOStik…</p></div>
+  </main>
+</body>
+</html>

@@ -29,3 +29,10 @@ Use stable IDs for users, teacher profiles, student profiles, subjects, courses,
 
 ## Local validation
 Run `node --check products/academy/academy.js` and `node scripts/validate-academy.cjs`. No package manager or runtime dependencies are required.
+
+
+## Central identity integration status
+- The shared LOGOStik sign-in and onboarding entry point is `../../login/`.
+- The role selector in this Academy prototype is still browser-local demonstration data. It is not connected to `user_roles` and must never be treated as authorization for publishing, grading, administration, or access to private student records.
+- Academy course progress, notes, quiz outcomes, and teacher-created demo content remain in `localStorage` (`logos-academy-v1`) until a separate data/API migration is designed and reviewed.
+- Do not merge this prototype state into a real account or database as trusted identity data.

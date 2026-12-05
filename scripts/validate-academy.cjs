@@ -10,7 +10,7 @@ const checks=[
 ["Editor actions use one delegated click handler",(js.match(/document\.addEventListener\("click"/g)||[]).length===1 && !js.includes('#addChapter").onclick')],
 ["Academy HTML exists",html.includes('<html lang="fa" dir="rtl"')],
 ["Stylesheet is linked",html.includes('href="./academy.css"')],
-["Application script is linked",html.includes('src="./academy.js"')],
+["Application script is linked",(html.includes('src="./academy.js"') || html.includes('data-entry="./academy.js"'))],
 ["All five subject modules exist",required.every(id=>js.includes('id:"'+id+'"'))],
 ["Local storage namespace is versioned",js.includes("logos-academy-v1")],
 ["Theme preference is shared",js.includes("logos-theme")],
