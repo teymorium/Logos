@@ -69,14 +69,14 @@ SELECT public.save_onboarding_draft(
   '{"first_name":"Test","last_name":"Student","_step":3}'::jsonb
 );
 
-SELECT public.save_product_data('academy', '{"version":1,"enrolled":["course-1"]}'::jsonb);
-SELECT public.save_product_data('planner', '{"version":2,"tasks":[{"id":"task-1"}]}'::jsonb);
-
 SELECT public.complete_onboarding(
   '{"first_name":"Test","last_name":"Student","display_name":"Test Student","username":"test.student","country_code":"DE","language_code":"en","timezone":"UTC","terms_accepted":true}'::jsonb,
   'student',
   '{"country_code":"DE"}'::jsonb
 );
+
+SELECT public.save_product_data('academy', '{"version":1,"enrolled":["course-1"]}'::jsonb);
+SELECT public.save_product_data('planner', '{"version":2,"tasks":[{"id":"task-1"}]}'::jsonb);
 
 DO $$
 DECLARE
