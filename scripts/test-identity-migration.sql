@@ -35,6 +35,8 @@ CREATE TABLE storage.objects (
   name text NOT NULL,
   UNIQUE(bucket_id,name)
 );
+-- Supabase-managed Storage tables ship with RLS enabled; simulate that platform default.
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 CREATE OR REPLACE FUNCTION storage.foldername(name text)
 RETURNS text[] LANGUAGE sql IMMUTABLE
 AS $$
