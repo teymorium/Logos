@@ -4,7 +4,7 @@ This repository remains a static GitHub Pages site. Supabase provides the authen
 
 ## Deployment configuration
 
-In GitHub, open **Settings → Secrets and variables → Actions → Variables** and add:
+These GitHub Actions Variables are optional overrides. The repository build already includes this project's public Supabase URL and publishable key as defaults. Add or change them only when intentionally switching environments:
 
 | Variable | Value |
 |---|---|
