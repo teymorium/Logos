@@ -28,7 +28,7 @@ check("All auth route folders are generated as real static index pages", routes.
 check("Route generator uses the shared template and fixed route catalogue", routeGenerator.includes('path.join(root, "auth", "route-template.html")') && routes.every(route => routeGenerator.includes(JSON.stringify(route))));
 check("All identity routes are recognized", routes.every(route => app.includes('"' + route + '"')));
 check("Email/password sign-in and signup are implemented", app.includes("signInWithPassword") && app.includes("auth.signUp"));
-check("Google OAuth uses an absolute callback URL", app.includes('provider: "google"') && app.includes(`urlFor("auth/callback")`) && app.includes("new URL("));
+check("Google OAuth uses an absolute callback URL", app.includes('provider: "google"') && app.includes(`urlFor("auth/callback"`) && app.includes("new URL("));
 check("Password recovery and update use Supabase Auth", app.includes("resetPasswordForEmail") && app.includes("auth.updateUser"));
 check("Email verification and resend are implemented", app.includes('auth.resend({ type: "signup"'));
 check("Onboarding draft is persisted through a server RPC", app.includes("save_onboarding_draft") && app.includes("complete_onboarding"));
