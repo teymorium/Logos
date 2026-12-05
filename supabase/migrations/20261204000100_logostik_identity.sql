@@ -598,7 +598,7 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('avatars','avatars',false,2097152,array['image/png','image/jpeg','image/webp'])
 on conflict(id) do update set public=false,file_size_limit=2097152,allowed_mime_types=array['image/png','image/jpeg','image/webp'];
 
-alter table storage.objects enable row level security;
+-- Supabase manages storage.objects and keeps RLS enabled; do not ALTER this system-owned table.
 
 drop policy if exists avatars_read_own on storage.objects;
 create policy avatars_read_own on storage.objects for select to authenticated
