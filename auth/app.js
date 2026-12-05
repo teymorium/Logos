@@ -60,7 +60,7 @@
     if (isConfigured()) return "";
     const sdkMissing = Boolean(config.url && publicKey && !window.supabase);
     const title = sdkMissing ? "کتابخانهٔ احراز هویت بارگذاری نشد." : "اتصال احراز هویت هنوز پیکربندی نشده است.";
-    const detail = sdkMissing ? "اتصال شبکه یا بارگذاری CDN را بررسی کن." : "صفحات آماده‌اند، اما ورود و ثبت‌نام واقعی بعد از افزودن URL و کلید عمومی Supabase به Variables مخزن فعال می‌شوند.";
+    const detail = sdkMissing ? "اتصال شبکه یا بارگذاری CDN را بررسی کن." : "پیکربندی عمومی Supabase در خروجی استقرار موجود نیست. پس از اجرای ساخت و انتشار Pages دوباره تلاش کن.";
     return '<div class="setup-banner"><strong>' + title + '</strong><span>' + detail + '</span><a href="' + esc(urlFor("login")) + '">بازگشت به ورود</a></div>';
   };
   const frame = (title, subtitle, body, footer) => {
