@@ -661,7 +661,7 @@
     try {
       const result = await state.client.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: urlFor("auth/callback") }
+        options: { redirectTo: urlFor("auth/callback" + (state.returnTo ? "?next=" + encodeURIComponent(state.returnTo) : "")) }
       });
       if (result.error) throw result.error;
     } catch (error) {
@@ -692,7 +692,7 @@
     await refreshAccount();
     const route = routeNow();
     const requestedNext = new URLSearchParams(window.location.search).get("next");
-    if (requestedNext && ROUTES.has(requestedNext) && requestedNext.indexOf("account") === 0) state.returnTo = requestedNext;
+    if (requestedNext && ((ROUTES.has(requestedNext) && requestedNext.indexOf("account") === 0) || requestedNext === "products/academy" || requestedNext === "products/planner")) state.returnTo = requestedNext;
     if (route === "home") navigate("login", true);
     else if (route === "auth/callback") {
       if (state.user) goAfterAuth();
