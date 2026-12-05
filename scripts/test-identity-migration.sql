@@ -44,6 +44,7 @@ AS $$
 $$;
 
 \ir ../supabase/migrations/20261204000100_logostik_identity.sql
+\ir ../supabase/migrations/20261206000300_product_user_data_sync.sql
 
 DO $$
 DECLARE v_rls boolean; v_policy_count integer;
@@ -67,6 +68,9 @@ SET ROLE authenticated;
 SELECT public.save_onboarding_draft(
   '{"first_name":"Test","last_name":"Student","_step":3}'::jsonb
 );
+
+SELECT public.save_product_data('academy', '{"version":1,"enrolled":["course-1"]}'::jsonb);
+SELECT public.save_product_data('planner', '{"version":2,"tasks":[{"id":"task-1"}]}'::jsonb);
 
 SELECT public.complete_onboarding(
   '{"first_name":"Test","last_name":"Student","display_name":"Test Student","username":"test.student","country_code":"DE","language_code":"en","timezone":"UTC","terms_accepted":true}'::jsonb,
@@ -92,6 +96,9 @@ BEGIN
 
   SELECT count(*) INTO v_count FROM public.onboarding_drafts WHERE user_id=auth.uid();
   IF v_count <> 0 THEN RAISE EXCEPTION 'Completed onboarding draft was not cleared'; END IF;
+
+  SELECT count(*) INTO v_count FROM public.product_user_data WHERE user_id=auth.uid();
+  IF v_count <> 2 THEN RAISE EXCEPTION 'Product account snapshots were not saved'; END IF;
 END $$;
 
 -- A second account cannot claim a case-variant of the first account's username or read its profile.
@@ -104,6 +111,9 @@ BEGIN
   SELECT count(*) INTO v_count FROM public.profiles
     WHERE user_id='11111111-1111-4111-8111-111111111111';
   IF v_count <> 0 THEN RAISE EXCEPTION 'RLS exposed another user profile'; END IF;
+  SELECT count(*) INTO v_count FROM public.product_user_data
+    WHERE user_id='11111111-1111-4111-8111-111111111111';
+  IF v_count <> 0 THEN RAISE EXCEPTION 'RLS exposed another user product data'; END IF;
 END $$;
 SELECT set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',false);
 
