@@ -70,6 +70,8 @@
 
   <dialog class="modal" id="appModal"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">ACADEMY</span><h2 id="modalTitle"></h2></div><button class="icon-btn" id="modalClose" type="button" aria-label="بستن">×</button></div><div id="modalBody" class="modal-body"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./academy.js" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script defer src="../../auth/config.runtime.js"></script>
+  <script defer src="../../auth/product-bridge.js" data-product="academy" data-entry="./academy.js"></script>
 </body>
 </html>
