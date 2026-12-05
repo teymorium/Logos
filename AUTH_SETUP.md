@@ -15,7 +15,7 @@ In GitHub, open **Settings → Secrets and variables → Actions → Variables**
 
 The browser bundle may contain only the project URL and publishable/anon key. **Never add a \`service_role\`, \`sb_secret_\`, database password, Google client secret, or private access token to GitHub Variables or any frontend file.** The CI generator rejects known secret-key prefixes.
 
-The Pages workflow writes \`auth/config.runtime.js\` into the deployment artifact. The committed copy is an empty placeholder. Without the two required Supabase variables, the site still deploys, but the account UI shows that authentication is not configured and auth operations remain disabled.
+The Pages workflow writes \`auth/config.runtime.js\` into the deployment artifact. For this LOGOStik deployment, the generator also contains the project URL and Supabase publishable key as public defaults, so GitHub Actions Variables are optional. These values are intentionally public and are included in the browser bundle. Do not put service_role, sb_secret_, database passwords, Google client secrets, or private access tokens in this file, Variables, or frontend assets. The committed runtime config remains an empty placeholder until CI generates the deployment artifact.
 
 ## Supabase project setup
 
