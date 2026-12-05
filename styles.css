@@ -1569,19 +1569,72 @@ html[data-theme="light"] .ecosystem-card .card-icon.is-blue {
   .footer-main .brand-tik { font-size: 28px; }
 }
 
-/* Unified LOGOStik sign-in actions in the upper-right header area. */
-.header-inner{direction:ltr}
-.header-right{direction:rtl}
-.account-actions{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto}
-.account-login,.account-register{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line-strong));border-radius:999px;color:var(--gold-soft);background:linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:0 5px 16px rgba(0,0,0,.08);font-size:11px;font-weight:800;white-space:nowrap;transition:transform var(--fast),border-color var(--fast),background var(--fast)}
-.account-register{color:#111827;background:linear-gradient(135deg,var(--gold),#f7d58d);border-color:transparent}
-.account-login:hover,.account-register:hover{transform:translateY(-2px);border-color:var(--gold)}
-html[data-theme="light"] .account-login{color:#85570d;background:linear-gradient(145deg,#fff,#f8f2e7)}
-html[data-theme="light"] .account-register{color:#241b0b;background:linear-gradient(135deg,#e9b64f,#f7d58d)}
+/* LOGOStik account actions: placed between the brand and navigation controls. */
+.header-inner{
+  direction:rtl;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:18px;
+}
+.header-right{direction:rtl;min-width:0}
+.account-actions{
+  display:inline-flex;
+  align-items:center;
+  justify-self:start;
+  gap:7px;
+  min-width:max-content;
+}
+.account-login,.account-register{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 15px;
+  border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line-strong));
+  border-radius:999px;
+  color:var(--gold-soft);
+  background:linear-gradient(145deg,var(--surface),var(--surface-2));
+  box-shadow:0 5px 16px rgba(0,0,0,.08);
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:transform var(--fast),border-color var(--fast),background var(--fast);
+}
+.account-register{
+  color:#111827;
+  background:linear-gradient(135deg,var(--gold),#f7d58d);
+  border-color:transparent;
+}
+.account-login:hover,.account-register:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+}
+html[data-theme="light"] .account-login{
+  color:#85570d;
+  background:linear-gradient(145deg,#fff,#f8f2e7);
+}
+html[data-theme="light"] .account-register{
+  color:#241b0b;
+  background:linear-gradient(135deg,#e9b64f,#f7d58d);
+}
 @media(max-width:700px){
+  .header-inner{grid-template-columns:auto minmax(0,1fr) auto;column-gap:7px}
   .brand-caption{display:none}
-  .brand img{width:88px}
+  .brand img{width:82px}
   .header-right{gap:6px}
-  .account-actions{gap:4px}
-  .account-login,.account-register{min-height:40px;padding:6px 10px;font-size:10px}
+  .account-actions{justify-self:center;gap:4px}
+  .account-login,.account-register{min-height:36px;padding:5px 8px;font-size:10px}
+  .theme-toggle{width:42px;min-width:42px;padding:0}
+  .theme-toggle-label{display:none}
+  .menu-toggle{width:42px;height:42px}
+}
+@media(max-width:390px){
+  .header-inner{column-gap:5px}
+  .brand img{width:68px}
+  .brand-tik{font-size:17px}
+  .header-right{gap:4px}
+  .account-actions{gap:3px}
+  .account-login,.account-register{min-height:34px;padding:4px 6px;font-size:9px}
+  .theme-toggle,.menu-toggle{width:36px;min-width:36px;height:36px}
 }
