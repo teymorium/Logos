@@ -3,8 +3,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const supabaseUrl = String(process.env.SUPABASE_URL || "").trim();
-const publishableKey = String(process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
+// Public client configuration only. Publishable keys are designed for browser use;
+// authorization is enforced by database grants and Row Level Security.
+const DEFAULT_SUPABASE_URL = "https://bsicgozlgxwdzzvyriol.supabase.co";
+const DEFAULT_PUBLISHABLE_KEY = "sb_publishable_dy9i5RxNMnRtEPLwry-Cgg_SfPqdFXY";
+const supabaseUrl = String(process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL).trim();
+const publishableKey = String(process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || DEFAULT_PUBLISHABLE_KEY).trim();
 const anonKey = String(process.env.SUPABASE_ANON_KEY || "").trim();
 const siteUrl = String(process.env.PUBLIC_SITE_URL || "https://teymorium.github.io/Logos/").trim();
 
