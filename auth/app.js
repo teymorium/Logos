@@ -661,7 +661,7 @@
     try {
       const result = await state.client.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: urlFor("auth/callback" + (state.returnTo ? "?next=" + encodeURIComponent(state.returnTo) : "")) }
+        options: { redirectTo: new URL("auth/callback/" + (state.returnTo ? "?next=" + encodeURIComponent(state.returnTo) : ""), siteUrl).href }
       });
       if (result.error) throw result.error;
     } catch (error) {
