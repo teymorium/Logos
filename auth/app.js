@@ -589,6 +589,9 @@
         if (result.data.session) {
           await refreshAccount();
           goAfterAuth();
+        } else if (result.data.user && Array.isArray(result.data.user.identities) && result.data.user.identities.length === 0) {
+          navigate("login", true);
+          notice("برای این ایمیل از قبل حساب وجود دارد. وارد حساب شو یا از گزینهٔ فراموشی رمز عبور استفاده کن؛ ثبت‌نام دوباره ایمیل تأیید نمی‌فرستد.", "info");
         } else {
           navigate("verify-email", true);
           notice("اگر ثبت‌نام قابل‌تکمیل باشد، پیوند تأیید به ایمیل ارسال می‌شود.", "success");
