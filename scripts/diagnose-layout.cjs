@@ -102,7 +102,7 @@ const VIEWPORTS = [
           const expected = ['clock', 'teacher', 'hashtag', 'bookshelf', 'lightning', 'ai'];
           const expectedColors = expectedTheme === 'light'
             ? { gold: 'rgb(149, 99, 12)', blue: 'rgb(64, 90, 145)' }
-            : { gold: 'rgb(255, 217, 143)', blue: 'rgb(192, 205, 251)' };
+            : { gold: 'rgb(245, 212, 141)', blue: 'rgb(183, 212, 255)' };
           const icons = [...document.querySelectorAll('.logos-satellite .logos-goal-icon')].map(svg => {
             const name = [...svg.classList].find(value => value.startsWith('logos-goal-icon--'))?.replace('logos-goal-icon--', '') || '';
             const face = svg.closest('.logos-satellite-face');
