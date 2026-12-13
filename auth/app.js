@@ -11,7 +11,6 @@
   const root = document.getElementById("auth-app");
   const config = window.LOGOSTIK_SUPABASE_CONFIG || {};
   const publicKey = config.publishableKey || config.anonKey || "";
-  const siteUrl = String(config.siteUrl || (window.location.origin + BASE)).replace(/\/?$/, "/");
   const state = {
     client: null, user: null, session: null, profile: null, roles: [], avatarUrl: null,
     loading: true, dbError: "", notice: null, busy: false, returnTo: "",
@@ -664,7 +663,7 @@
     try {
       const result = await state.client.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: new URL("auth/callback/" + (state.returnTo ? "?next=" + encodeURIComponent(state.returnTo) : ""), siteUrl).href }
+        options: { redirectTo: urlFor("auth/callback" + (state.returnTo ? "?next=" + encodeURIComponent(state.returnTo) : "")) }
       });
       if (result.error) throw result.error;
     } catch (error) {

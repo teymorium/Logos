@@ -25,6 +25,10 @@ The Pages workflow writes \`auth/config.runtime.js\` into the deployment artifac
    - \`https://teymorium.github.io/Logos/verify-email/\`
    - \`https://teymorium.github.io/Logos/reset-password/\`
    - \`https://teymorium.github.io/Logos/auth/callback/\`
+   - \`http://localhost:3000/auth/callback/\` (local development only)
+   - \`http://localhost:3000/verify-email/\` and \`http://localhost:3000/reset-password/\` (only if testing those flows locally)
+
+   Keep the **Site URL** set to the production site. The local callback is an additional allowlisted Redirect URL, not the Site URL. Google Cloud's authorized redirect URI remains Supabase's own callback URL (\`https://<project-ref>.supabase.co/auth/v1/callback\`); do not replace it with localhost.
    - \`https://teymorium.github.io/Logos/account/security/\`
    - `https://teymorium.github.io/Logos/**` (recommended to allow query-string return paths and future account subroutes)
 4. Enable email confirmations. Configure a production SMTP provider before inviting real users; Supabase's default email service is rate-limited.
