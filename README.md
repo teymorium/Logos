@@ -16,3 +16,10 @@ This is an isolated, testable first implementation slice for the existing static
 
 ## Test
 Run `node tests/study-core.test.cjs` and `node --check products/planner/study/study-core.js && node --check products/planner/study/study-app.js`.
+
+## Database safety status
+- The migration is a reviewed PostgreSQL 17-compatible draft; the composite foreign-key action using `ON DELETE SET NULL (track_subject_id)` is supported by PostgreSQL 15+.
+- RLS is enabled for all six user-owned tables. Policies are owner-scoped, include UPDATE `USING` and `WITH CHECK`, and are created idempotently.
+- Public and anonymous table privileges are explicitly revoked; only `authenticated` receives CRUD grants. RLS remains the row-level boundary.
+- On current Supabase projects, also verify/enable the required tables under Dashboard → Integrations → Data API; SQL grants alone do not expose a table through the API.
+- The Node suite includes static migration-safety assertions. It is **not** a PostgreSQL execution test. No local PostgreSQL/Supabase runtime is installed in this environment, and the paid Supabase branch was intentionally not created. Therefore the migration has not been executed against any database.
