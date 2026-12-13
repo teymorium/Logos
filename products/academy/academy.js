@@ -17,7 +17,8 @@ const allCourses=()=>subjects.flatMap(s=>s.courses.map(c=>({...c,subjectId:s.id,
 const getCourse=id=>allCourses().find(c=>c.id===id);
 const lessonId=(course,chapter,lesson)=>[course,chapter,lesson].join("::");
 const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
-let activeSubject=null,activeChapter=0,toastTimer;
+let activeSubject=null,activeGrade=null,activeChapter=0,toastTimer;
+const gradesBySubject={math:[7,8,9],physics:[7,8,9,10],biology:[7,8,9],chemistry:[7,8,9],geology:[7,8,9]};
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function renderSubjects(){
 $("#subjectGrid").innerHTML=subjects.map(s=>{const count=s.courses.length+(state.customCourses||[]).filter(c=>c.subjectId===s.id).length;return `<button class="subject-card" type="button" data-subject="${s.id}" style="--accent:${s.color}"><span class="subject-symbol">${s.symbol}</span><h3>${s.name}</h3><p>${s.desc}</p><small>${fa(count)} دورهٔ آموزشی</small><span class="arrow">←</span></button>`}).join("");
@@ -49,8 +50,14 @@ $("#modalTitle").textContent=title;$("#modalEyebrow").textContent=eyebrow;$("#mo
 }
 function browseSubject(id){
 activeSubject=subjects.find(s=>s.id===id);if(!activeSubject)return;
-const courses=allCourses().filter(c=>c.subjectId===id);
-openModal(activeSubject.name,`<p class="notice">${activeSubject.desc} · ${activeSubject.en}</p><div class="course-grid">${courses.map(c=>`<article class="course-card"><span class="tag">${esc(c.level||"مقدماتی")}</span><h3>${esc(c.title)}</h3><p>${esc(c.desc||"دورهٔ آموزشی")}</p><button data-open-course="${c.id}">مشاهدهٔ سرفصل‌ها ←</button></article>`).join("")}</div>`,"SUBJECT / "+activeSubject.en);
+const grades=gradesBySubject[id]||[];
+openModal(activeSubject.name,`<p class="notice">${activeSubject.desc} · ابتدا پایهٔ تحصیلی خود را انتخاب کن.</p><div class="grade-grid">${grades.map(grade=>`<button class="grade-card" type="button" data-grade="${grade}" style="--accent:${activeSubject.color}"><span class="grade-number">${fa(grade)}</span><span>پایهٔ ${fa(grade)}</span><small>مشاهدهٔ دوره‌ها و درس‌ها</small><b>←</b></button>`).join("")}</div>`, "SUBJECT / "+activeSubject.en);
+}
+function browseGrade(grade){
+if(!activeSubject)return;
+activeGrade=Number(grade);
+const courses=allCourses().filter(c=>c.subjectId===activeSubject.id);
+openModal(activeSubject.name+" · پایهٔ "+fa(activeGrade),`<p class="notice">${activeSubject.desc} · پایهٔ انتخاب‌شده: ${fa(activeGrade)}. دوره‌های فعلی در حال دسته‌بندی دقیق بر اساس پایه هستند؛ محتوای نمونه به‌عنوان محتوای رسمی پایه معرفی نمی‌شود.</p><div class="course-grid">${courses.map(c=>`<article class="course-card"><span class="tag">${esc(c.level||"مقدماتی")} · نمونهٔ آموزشی</span><h3>${esc(c.title)}</h3><p>${esc(c.desc||"دورهٔ نمونه؛ پایه‌بندی رسمی محتوا هنوز انجام نشده است.")}</p><button data-open-course="${c.id}">مشاهدهٔ سرفصل‌ها ←</button></article>`).join("")||'<p class="empty-state">هنوز دوره‌ای برای این رشته ثبت نشده است.</p>'}</div>`,"GRADE / "+fa(activeGrade));
 }
 function openCourse(id){
 const c=getCourse(id);if(!c)return;
@@ -110,6 +117,7 @@ document.addEventListener("click",e=>{
 const editorAction=e.target.closest("#newCourse, #addChapter, #addLesson");
 if(editorAction){const courseId=$("#modalTitle").dataset.course;if(editorAction.id==="newCourse")createCourseForm();else if(editorAction.id==="addChapter")addChapterForm(courseId);else if(editorAction.id==="addLesson")addLessonForm(courseId);return}
 const subject=e.target.closest("[data-subject]");if(subject){browseSubject(subject.dataset.subject);return}
+const grade=e.target.closest("[data-grade]");if(grade){browseGrade(grade.dataset.grade);return}
 const open=e.target.closest("[data-open-course]");if(open){openCourse(open.dataset.openCourse);return}
 const chapter=e.target.closest("[data-chapter]");if(chapter){activeChapter=Number(chapter.dataset.chapter);renderCourse(getCourse($("#modalTitle").dataset.course||activeCourseId));return}
 const lesson=e.target.closest("[data-lesson]");if(lesson){const c=allCourses().find(x=>x.id===activeCourseId);if(c)openLesson(c.id,Number(lesson.dataset.lesson));return}
