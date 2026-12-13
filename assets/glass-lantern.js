@@ -1,12 +1,9 @@
-/* LOGOStik pointer lantern — a single delegated, animation-frame-throttled overlay. */
+/* LOGOStik pointer lantern — one delegated, frame-throttled overlay. */
 (() => {
   "use strict";
 
-  const GLASS_SELECTOR = ".site-header, .menu-shell, .menu-visual, .manifesto, .detail-tile, .ecosystem-card, .ecosystem-foot, .status-layout, .identity-card, .account-profile-menu, .account-menu-panel, .topbar, .panel, .subject-card, .grade-card, .grade-subject-block, .course-card, .journey-card, .stat-card, .role-tool, .continue-item, .course-layout, .chapter-list, .lesson-content, .video-placeholder, .quiz-question, .notice, .quick-panel, .modal, .app-header, .sidebar, .list-row, .ring-stat, .empty-state, .form-panel, .account-card, .goal-card, .habit-row, .settings-card, .onboarding-card, .quick-dialog, .more-tile, .conditional-block, .privacy-note, .auth-card, .verify-panel, .setup-banner, .account-hero, .identity-grid > div, .review-list, .role-option, .role-chip, .role-item, .identity-row, .account-nav a, .product-links a, .admin-summary, .admin-account-row, .field input, .field select, .field textarea, .control, .button-quiet, .icon-button, .secondary-button, .google-button";
-  const hoverPointer = window.matchMedia &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  if (!hoverPointer || !document.body) return;
+  const GLASS_SELECTOR = ".site-header, .menu-shell, .menu-visual, .hero-copy, .hero-visual, .hero-art, .manifesto, .detail-tile, .ecosystem-card, .ecosystem-foot, .status-layout, .identity-card, .account-profile-menu, .account-menu-panel, .topbar, .panel, .subject-card, .grade-card, .grade-subject-block, .course-card, .journey-card, .stat-card, .role-tool, .continue-item, .course-layout, .chapter-list, .lesson-content, .video-placeholder, .quiz-question, .notice, .quick-panel, .modal, .app-header, .sidebar, .list-row, .ring-stat, .empty-state, .form-panel, .account-card, .goal-card, .habit-row, .settings-card, .onboarding-card, .quick-dialog, .more-tile, .conditional-block, .privacy-note, .auth-card, .verify-panel, .setup-banner, .account-hero, .identity-grid > div, .review-list, .role-option, .role-chip, .role-item, .identity-row, .account-nav a, .product-links a, .admin-summary, .admin-account-row, .field input, .field select, .field textarea, .control, .button-quiet, .icon-button, .secondary-button, .google-button";
+  if (!document.body) return;
 
   const beam = document.createElement("div");
   beam.className = "glass-lantern-beam";
@@ -57,12 +54,9 @@
       beam.style.height = rect.height + "px";
       previousHeight = rect.height;
     }
-    if (activeSurface !== null) {
-      const radius = window.getComputedStyle(activeSurface).borderRadius || "20px";
-      if (radius !== previousRadius) {
-        beam.style.borderRadius = radius;
-        previousRadius = radius;
-      }
+    if (!previousRadius) {
+      previousRadius = window.getComputedStyle(activeSurface).borderRadius || "20px";
+      beam.style.borderRadius = previousRadius;
     }
 
     beam.classList.add("is-visible");

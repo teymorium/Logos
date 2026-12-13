@@ -189,6 +189,58 @@ const VIEWPORTS = [
         return { ...value, pass: value.rotor === 'none' && value.face === 'none' && value.icon === 'none' };
       })();
       if (!reducedMotionCheck.pass) throw new Error('Reduced-motion check failed: ' + JSON.stringify(reducedMotionCheck));
+      const lanternCheck = viewport.width === 1440 ? await (async () => {
+        const card = await page.$('.ecosystem-card');
+        if (!card) return { pass: false, reason: 'No ecosystem glass card found' };
+        await card.hover();
+        const rect = await card.boundingBox();
+        if (!rect) return { pass: false, reason: 'Glass card has no browser bounds' };
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const first = await page.evaluate(() => {
+          const beam = document.querySelector('.glass-lantern-beam');
+          return {
+            exists: !!beam,
+            visibleClass: !!beam && beam.classList.contains('is-visible'),
+            displayed: !!beam && getComputedStyle(beam).display !== 'none',
+            activeSurface: !!document.querySelector('.ecosystem-card.is-lantern-lit'),
+            x: beam?.style.getPropertyValue('--spot-x') || '',
+            y: beam?.style.getPropertyValue('--spot-y') || '',
+            width: parseFloat(beam?.style.width || '0'),
+            height: parseFloat(beam?.style.height || '0')
+          };
+        });
+        await page.mouse.move(rect.x + rect.width * .22, rect.y + rect.height * .72);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const second = await page.evaluate(() => {
+          const beam = document.querySelector('.glass-lantern-beam');
+          return {
+            x: beam?.style.getPropertyValue('--spot-x') || '',
+            y: beam?.style.getPropertyValue('--spot-y') || ''
+          };
+        });
+        await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointermove', {
+          bubbles: true, pointerType: 'mouse', clientX: -10, clientY: -10
+        })));
+        const cleared = await page.evaluate(() => ({
+          hidden: !document.querySelector('.glass-lantern-beam')?.classList.contains('is-visible'),
+          surfaceUnlit: !document.querySelector('.ecosystem-card.is-lantern-lit')
+        }));
+        const xMoved = Math.abs(parseFloat(first.x) - parseFloat(second.x)) > 8;
+        const yMoved = Math.abs(parseFloat(first.y) - parseFloat(second.y)) > 8;
+        const sizeMatches = Math.abs(first.width - rect.width) < 2 && Math.abs(first.height - rect.height) < 2;
+        const visible = first.exists && first.visibleClass && first.displayed && first.activeSurface;
+        return {
+          pass: visible && xMoved && yMoved && sizeMatches && cleared.hidden && cleared.surfaceUnlit,
+          visible,
+          xMoved,
+          yMoved,
+          sizeMatches,
+          cleared,
+          first,
+          second
+        };
+      })() : { skipped: true, pass: true };
+      if (!lanternCheck.pass) throw new Error('Pointer lantern check failed: ' + JSON.stringify(lanternCheck));
       const samples = [];
       const started = Date.now();
       while (Date.now() - started < 2200) {
@@ -227,6 +279,7 @@ const VIEWPORTS = [
         scrollXRangeDuringAnimation: [Math.min(...offsets), Math.max(...offsets)],
         themeChecks,
         reducedMotionCheck,
+        lanternCheck,
         consoleErrors,
         pageErrors
       };

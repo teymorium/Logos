@@ -5,11 +5,13 @@
   --logostik-glass-light: rgba(248, 251, 255, .68);
 }
 
-/* Quiet glass body: retain each page's existing gradients and layout. */
 :is(
   .site-header,
   .menu-shell,
   .menu-visual,
+  .hero-copy,
+  .hero-visual,
+  .hero-art,
   .manifesto,
   .detail-tile,
   .ecosystem-card,
@@ -88,6 +90,9 @@ html[data-theme="light"] :is(
   .site-header,
   .menu-shell,
   .menu-visual,
+  .hero-copy,
+  .hero-visual,
+  .hero-art,
   .manifesto,
   .detail-tile,
   .ecosystem-card,
@@ -160,11 +165,32 @@ html[data-theme="light"] :is(
     0 13px 32px rgba(35, 53, 83, .075);
 }
 
-/* Active surface receives a soft warm edge reflection, not a hard neon ring. */
+/* Glass framing for the two main hero compositions. */
+.hero-copy {
+  border: 1px solid rgba(178, 202, 233, .19);
+  border-radius: 26px;
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.hero-visual,
+.hero-art {
+  border: 1px solid rgba(178, 202, 233, .16);
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 30% 24%, rgba(255,255,255,.075), transparent 46%);
+}
+
+html[data-theme="light"] .hero-copy,
+html[data-theme="light"] .hero-visual,
+html[data-theme="light"] .hero-art {
+  border-color: rgba(81, 105, 143, .17);
+}
+
 :is(
   .site-header,
   .menu-shell,
   .menu-visual,
+  .hero-copy,
+  .hero-visual,
+  .hero-art,
   .manifesto,
   .detail-tile,
   .ecosystem-card,
@@ -240,6 +266,9 @@ html[data-theme="light"] :is(
   .site-header,
   .menu-shell,
   .menu-visual,
+  .hero-copy,
+  .hero-visual,
+  .hero-art,
   .manifesto,
   .detail-tile,
   .ecosystem-card,
@@ -359,12 +388,14 @@ html[data-theme="light"] .glass-lantern-beam {
   mix-blend-mode: soft-light;
 }
 
-/* Keep the visual treatment light on smaller devices. */
 @media (max-width: 720px) {
   :is(
     .site-header,
   .menu-shell,
   .menu-visual,
+  .hero-copy,
+  .hero-visual,
+  .hero-art,
   .manifesto,
   .detail-tile,
   .ecosystem-card,
@@ -432,6 +463,8 @@ html[data-theme="light"] .glass-lantern-beam {
     -webkit-backdrop-filter: blur(6px) saturate(120%);
     backdrop-filter: blur(6px) saturate(120%);
   }
+  .hero-copy { padding: 16px; border-radius: 21px; }
+  .hero-visual,.hero-art { border-width: 1px; }
   .glass-lantern-beam { display: none; }
 }
 
