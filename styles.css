@@ -2405,3 +2405,9 @@ html[data-theme="light"] .ecosystem-foot { color: var(--muted); }
   .ambient::after,.hero-visual::before { animation: none !important; }
   .ecosystem-card,.menu-toggle,.theme-toggle,.button { transition: none !important; }
 }
+
+/* Semantic icon colors stay consistent across all six learning routes. */
+.ecosystem-card .card-icon.is-gold { color: var(--gold-soft); }
+.ecosystem-card .card-icon.is-blue { color: var(--blue-soft); }
+html[data-theme="light"] .ecosystem-card .card-icon.is-gold { color: #95630C; }
+html[data-theme="light"] .ecosystem-card .card-icon.is-blue { color: #405A91; }
