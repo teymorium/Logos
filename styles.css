@@ -2411,3 +2411,24 @@ html[data-theme="light"] .ecosystem-foot { color: var(--muted); }
 .ecosystem-card .card-icon.is-blue { color: var(--blue-soft); }
 html[data-theme="light"] .ecosystem-card .card-icon.is-gold { color: #95630C; }
 html[data-theme="light"] .ecosystem-card .card-icon.is-blue { color: #405A91; }
+
+/* Keep the no-script fallback navigation out of document flow to prevent mobile CLS. */
+.no-js .noscript-navigation {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: 105;
+  margin-inline: auto;
+  padding: 12px 18px 14px;
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  background: var(--glass-surface-strong, rgba(12,20,35,.94));
+  box-shadow: 0 16px 34px rgba(0,0,0,.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-theme="light"].no-js .noscript-navigation {
+  background: rgba(250,252,255,.96);
+  box-shadow: 0 14px 30px rgba(35,52,79,.10);
+}
