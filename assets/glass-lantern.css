@@ -475,3 +475,93 @@ html[data-theme="light"] .glass-lantern-beam {
 @media (prefers-reduced-motion: reduce) {
   .glass-lantern-beam { transition: none; }
 }
+
+/* LOGOStik visual refinement — keep the glass feel while reducing GPU-heavy layers. */
+:root {
+  --logostik-glass-blur: 7px;
+  --logostik-motion: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Reserve backdrop blur for the surfaces that benefit from depth. */
+:is(
+  .site-header, .topbar, .app-header,
+  .hero-copy, .hero-visual, .hero-art,
+  .ecosystem-card, .ecosystem-foot, .status-layout,
+  .panel, .subject-card, .grade-card, .course-card,
+  .journey-card, .stat-card, .auth-card, .account-card,
+  .form-panel, .modal, .quick-dialog
+) {
+  -webkit-backdrop-filter: blur(var(--logostik-glass-blur)) saturate(124%);
+  backdrop-filter: blur(var(--logostik-glass-blur)) saturate(124%);
+}
+
+/* Small controls and dense list rows stay crisp instead of stacking blur layers. */
+:is(
+  .field input, .field select, .field textarea,
+  .icon-button, .button-quiet, .secondary-button, .google-button,
+  .account-nav a, .product-links a, .role-chip,
+  .identity-row, .continue-item, .list-row, .admin-account-row,
+  .habit-row, .role-tool, .quick-link
+) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Calm, consistent interaction feedback for cards across the ecosystem. */
+:is(
+  .ecosystem-card, .subject-card, .grade-card,
+  .course-card, .journey-card, .detail-tile,
+  .account-card, .goal-card, .settings-card
+) {
+  transition:
+    transform 220ms var(--logostik-motion),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(
+    .ecosystem-card, .subject-card, .grade-card,
+    .course-card, .journey-card, .detail-tile,
+    .account-card, .goal-card, .settings-card
+  ):hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 218, 164, .34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .14),
+      0 18px 42px rgba(0, 0, 0, .16),
+      0 0 26px rgba(255, 218, 164, .055);
+  }
+}
+
+/* Keep keyboard navigation visible and respect reduced-motion preferences. */
+:is(
+  .ecosystem-card, .subject-card, .grade-card,
+  .course-card, .journey-card, .detail-tile,
+  .account-card, .goal-card, .settings-card
+):focus-visible {
+  outline: 2px solid var(--gold, #eab85b);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  :root { --logostik-glass-blur: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .ecosystem-card, .subject-card, .grade-card,
+    .course-card, .journey-card, .detail-tile,
+    .account-card, .goal-card, .settings-card
+  ) {
+    transition: none !important;
+  }
+  :is(
+    .ecosystem-card, .subject-card, .grade-card,
+    .course-card, .journey-card, .detail-tile,
+    .account-card, .goal-card, .settings-card
+  ):hover {
+    transform: none;
+  }
+}
+
