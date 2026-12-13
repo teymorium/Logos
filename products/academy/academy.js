@@ -67,7 +67,7 @@ activeChapter=0;renderCourse(c);
 }
 function renderCourse(c){
 const chapter=c.chapters[activeChapter]||c.chapters[0];
-const chapters=c.chapters.map((ch,i)=>`<button class="chapter-btn ${i===activeChapter?"active":""}" data-chapter="${i}">${fa(i+1)}. ${esc(ch.title)}</button>`).join("");
+const chapters=c.chapters.map((ch,i)=>`<button class="chapter-btn ${i===activeChapter?"active":""}" data-chapter="${i}">${fa(i+1)}. ${esc(ch.title)}${ch.bookChapter?` <small>· فصل ${fa(ch.bookChapter)} کتاب</small>`:""}</button>`).join("");
 const lessons=chapter.lessons.map((l,i)=>{const done=state.completed.includes(lessonId(c.id,activeChapter,i));return `<div class="lesson-row"><span class="continue-symbol">${done?"✓":"▤"}</span><div><b>${esc(l)}</b><small>${done?"تکمیل شده":"درس آموزشی · متن و تمرین"}</small></div><button data-lesson="${i}">باز کردن</button></div>`}).join("");
 openModal(c.title,`<p class="notice">${esc(c.desc||"مسیر یادگیری")} · ثبت‌نام در این نسخه به‌صورت محلی ذخیره می‌شود.</p><div class="course-layout"><div><h3>فصل‌ها</h3><div class="chapter-list">${chapters}</div></div><div><h3>${esc(chapter?.title||"درس‌ها")}</h3><div class="lesson-list">${lessons}</div><div style="margin-top:14px"><button class="action-btn" data-quiz="${c.id}">آزمون تمرینی دوره</button></div></div></div>`,"COURSE / CURRICULUM");
 }
