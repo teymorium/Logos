@@ -6,7 +6,7 @@
   const ROUTES = new Set([
     "login", "register", "forgot-password", "reset-password", "verify-email",
     "onboarding", "account", "account/profile", "account/security",
-    "account/roles", "account/settings", "auth/callback"
+    "account/roles", "account/settings", "account/admin", "auth/callback"
   ]);
   const root = document.getElementById("auth-app");
   const config = window.LOGOSTIK_SUPABASE_CONFIG || {};
@@ -15,7 +15,8 @@
   const state = {
     client: null, user: null, session: null, profile: null, roles: [], avatarUrl: null,
     loading: true, dbError: "", notice: null, busy: false, returnTo: "",
-    step: 0, draft: {}, systems: [], grades: [], lastEmail: ""
+    step: 0, draft: {}, systems: [], grades: [], lastEmail: "",
+    adminAccounts: null, adminLoading: false, adminError: ""
   };
 
   const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
@@ -216,9 +217,50 @@
     student: "دانش‌آموز", teacher: "معلم", university_student: "دانشجو",
     parent: "والدین", other: "سایر کاربران", admin: "مدیر",
     verified_teacher: "مدرس تأییدشده", content_creator: "تولیدکنندهٔ محتوا",
-    organization: "سازمان"
+    organization: "سازمان", super_admin: "مدیرکل سیستم"
   };
   const statusNames = { active: "فعال", pending: "در انتظار بررسی", suspended: "معلق", revoked: "غیرفعال" };
+  const isSuperAdmin = () => state.roles.some(item => item.role === "super_admin" && item.status === "active");
+
+  async function loadAdminAccounts() {
+    if (!isSuperAdmin() || state.adminLoading) return;
+    state.adminLoading = true;
+    state.adminError = "";
+    renderAdminAccounts();
+    try {
+      const result = await state.client.rpc("admin_list_accounts");
+      if (result.error) throw result.error;
+      state.adminAccounts = Array.isArray(result.data) ? result.data : [];
+    } catch (error) {
+      state.adminError = mapError(error, "دریافت فهرست حساب‌ها انجام نشد.");
+    } finally {
+      state.adminLoading = false;
+      renderAdminAccounts();
+    }
+  }
+
+  function renderAdminAccounts() {
+    if (!isSuperAdmin()) {
+      frame("دسترسی مجاز نیست", "این بخش فقط برای مدیرکل فعال است.", '<p class="empty-note">حساب شما مجوز مشاهدهٔ فهرست کاربران را ندارد.</p>',
+        footerLinks([["بازگشت به حساب", "account"]]));
+      return;
+    }
+    if (state.adminAccounts === null && !state.adminLoading && !state.adminError) {
+      loadAdminAccounts();
+    }
+    const rows = (state.adminAccounts || []).map(account => {
+      const roles = Array.isArray(account.roles) ? account.roles : [];
+      const roleText = roles.map(role => (roleNames[role.role] || role.role) + " · " + (statusNames[role.status] || role.status)).join("، ") || "بدون نقش";
+      const display = account.display_name || account.username || "بدون پروفایل";
+      return '<article class="admin-account-row"><div class="admin-account-main"><strong>' + esc(display) + '</strong><span dir="ltr">' + esc(account.email || "ایمیل ثبت نشده") + '</span><small dir="ltr">' + esc(account.username ? "@" + account.username : account.user_id) + '</small></div><div class="admin-account-meta"><span>' + esc(roleText) + '</span><small>' + esc(account.onboarding_status === "complete" ? "پروفایل تکمیل‌شده" : "پروفایل تکمیل‌نشده") + '</small></div></article>';
+    }).join("");
+    frame("مدیریت حساب‌های کاربران", "نمای کلی حساب‌های ثبت‌شده در LOGOStik. این بخش در حال حاضر فقط برای مشاهده است.",
+      (state.adminLoading ? '<div class="auth-loading-inline"><span class="auth-spinner"></span><p>در حال دریافت حساب‌ها…</p></div>' : '') +
+      (state.adminError ? '<div class="auth-notice error">' + esc(state.adminError) + '</div><button class="secondary-button" type="button" data-action="reload-admin-accounts">تلاش دوباره</button>' : '') +
+      (state.adminAccounts ? '<div class="admin-summary"><strong>' + fa(state.adminAccounts.length) + '</strong><span>حساب ثبت‌شده</span></div><div class="admin-account-list">' + (rows || '<p class="empty-note">هنوز حسابی ثبت نشده است.</p>') + '</div>' : '') +
+      '<button class="secondary-button full-width" type="button" data-action="reload-admin-accounts" ' + (state.adminLoading ? 'disabled' : '') + '>به‌روزرسانی فهرست</button>',
+      footerLinks([["بازگشت به حساب من", "account"]]));
+  }
 
   function renderOnboarding() {
     const names = ["اطلاعات پایه", "نوع حساب", "نام کاربری", "پروفایل تخصصی", "تصویر", "مرور نهایی"];
@@ -336,7 +378,7 @@
       '<div class="identity-grid"><div><span>شناسهٔ LOGOStik</span><b dir="ltr">' + esc(profile.user_id_public) + '</b></div><div><span>وضعیت پروفایل</span><b>تکمیل‌شده</b></div><div><span>ایمیل</span><b dir="ltr">' + esc(state.user && state.user.email) + '</b></div></div>' +
       '<section class="account-section"><div class="section-title"><h3>نقش‌های حساب</h3><a href="' + esc(urlFor("account/roles")) + '">مدیریت نقش‌ها</a></div><div class="role-chips">' + roleCards + '</div></section>' +
       '<section class="account-section"><h3>محصولات LOGOStik</h3><div class="product-links"><a href="' + esc(BASE + "products/academy/") + '"><b>Academy</b><small>فضای یادگیری و آموزش</small></a><a href="' + esc(BASE + "products/planner/") + '"><b>Planner</b><small>برنامه‌ریزی شخصی</small></a></div><p class="field-hint">اتصال داده‌های هر محصول به هویت مرکزی در مرحلهٔ یکپارچه‌سازی اختصاصی همان محصول انجام می‌شود.</p></section>' +
-      '<nav class="account-nav"><a href="' + esc(urlFor("account/profile")) + '">پروفایل <span>←</span></a><a href="' + esc(urlFor("account/security")) + '">امنیت حساب <span>←</span></a><a href="' + esc(urlFor("account/roles")) + '">نقش‌ها <span>←</span></a><a href="' + esc(urlFor("account/settings")) + '">تنظیمات <span>←</span></a></nav>' +
+      '<nav class="account-nav"><a href="' + esc(urlFor("account/profile")) + '">پروفایل <span>←</span></a><a href="' + esc(urlFor("account/security")) + '">امنیت حساب <span>←</span></a><a href="' + esc(urlFor("account/roles")) + '">نقش‌ها <span>←</span></a><a href="' + esc(urlFor("account/settings")) + '">تنظیمات <span>←</span></a>' + (isSuperAdmin() ? '<a class="admin-nav-link" href="' + esc(urlFor("account/admin")) + '">مدیریت کاربران <span>←</span></a>' : '') + '</nav>' +
       '<button class="secondary-button full-width" type="button" data-action="signout">خروج از این دستگاه</button>',
       footerLinks([["بازگشت به سایت LOGOStik", "home"]]));
   }
@@ -747,6 +789,7 @@
     else if (route === "account/security") renderSecurity();
     else if (route === "account/roles") renderRoles();
     else if (route === "account/settings") renderSettings();
+    else if (route === "account/admin") renderAdminAccounts();
     else if (route === "auth/callback") renderLogin();
     else renderNotFound();
   }
@@ -774,6 +817,12 @@
     if (action.dataset.action === "finish-onboarding") { await finishOnboarding(); return; }
     if (action.dataset.action === "check-session") { await refreshAccount(); if (state.user && state.user.email_confirmed_at) goAfterAuth(); else renderVerify(); return; }
     if (action.dataset.action === "retry") { await refreshAccount(); return; }
+    if (action.dataset.action === "reload-admin-accounts") {
+      state.adminAccounts = null;
+      state.adminError = "";
+      await loadAdminAccounts();
+      return;
+    }
     if (action.dataset.action === "signout") {
       const result = await state.client.auth.signOut({ scope: "local" });
       if (result.error) notice(mapError(result.error), "error");
