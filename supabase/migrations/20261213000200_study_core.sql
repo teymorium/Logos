@@ -89,6 +89,12 @@ begin
   end loop;
 end $$;
 
+-- Deny public/anonymous table privileges explicitly; RLS still enforces ownership.
+revoke all on
+  public.study_tracks, public.study_track_subjects, public.study_tasks,
+  public.study_exams, public.study_sessions, public.study_ai_suggestions
+from public, anon;
+
 -- Grant only authenticated access; RLS still enforces per-user row ownership.
 grant select, insert, update, delete on
   public.study_tracks, public.study_track_subjects, public.study_tasks,
