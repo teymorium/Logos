@@ -11,14 +11,14 @@ function json(body: unknown, status = 200): Response {
 }
 
 function toGhasedakMobile(phone: string): string {
-  const value = phone.replace(/[\\s()-]/g, "");
+  const value = phone.replace(/[\s()-]/g, "");
   let local = value;
 
   if (value.startsWith("+989")) local = "0" + value.slice(3);
   else if (value.startsWith("00989")) local = "0" + value.slice(4);
   else if (value.startsWith("989")) local = "0" + value.slice(2);
 
-  if (!/^09\\d{9}$/.test(local)) {
+  if (!/^09\d{9}$/.test(local)) {
     throw new Error("unsupported_phone_format");
   }
   return local;
@@ -47,7 +47,7 @@ Deno.serve(async (req: Request) => {
 
     const phone = String(event.user?.phone || "");
     const otp = String(event.sms?.otp || "");
-    if (!/^\\d{4,8}$/.test(otp)) {
+    if (!/^\d{4,8}$/.test(otp)) {
       console.error("SMS hook received an invalid OTP payload.");
       return json({ error: "invalid_sms_payload" }, 400);
     }
