@@ -1872,3 +1872,31 @@ html[data-theme="light"] .account-menu-footnote{border-color:rgba(40,60,90,.1)}
 }
 @media(max-width:390px){.account-profile-menu{inset-inline-end:8px;width:calc(100vw - 16px)}}
 @media(prefers-reduced-motion:reduce){.account-avatar-trigger,.account-avatar-caret,.account-profile-menu,.account-menu-item,.account-menu-signout{transition:none!important}}
+
+
+/* Performance pass: preserve the visual language while reducing continuous paint work. */
+.ambient::after,.ambient-orb,.hero-visual::before{filter:none}
+.ambient::after,.hero-visual::before{animation:none}
+.site-header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.menu-dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.visual-label{backdrop-filter:blur(6px)}
+.account-profile-menu{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ecosystem-card{transform-style:flat;transition:transform 180ms ease,border-color 180ms ease,background 180ms ease,box-shadow 180ms ease}
+@media(hover:hover) and (pointer:fine){
+  .ecosystem-card:hover{transform:translateY(-3px)}
+  .ecosystem-card:hover::before{opacity:.75}
+}
+.js-ready .reveal{transition:opacity 420ms ease,transform 420ms ease}
+.js-ready .delay-1{transition-delay:45ms}
+.js-ready .delay-2{transition-delay:90ms}
+.js-ready .delay-3{transition-delay:135ms}
+.js-ready .delay-4{transition-delay:180ms}
+.js-ready .delay-5{transition-delay:225ms}
+@media(max-width:700px){
+  .ambient::after,.ambient-orb{display:none}
+  .orbit-2,.orbit-3,.menu-visual::after{animation:none}
+  .hero-visual::before{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ambient::after,.hero-visual::before,.orbit-2,.orbit-3,.menu-visual::after{animation:none!important}
+}
