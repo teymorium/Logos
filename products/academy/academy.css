@@ -16,7 +16,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--surfac
 
 /* Grade selection */
 .grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px}
-.grade-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:132px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);text-align:right;cursor:pointer;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.grade-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:132px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);text-align:right;cursor:pointer;transition:border-color .18s ease,transform .18s ease,background .18s ease}
 .grade-card:hover,.grade-card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
 .grade-number{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:20px;font-weight:800}
 .grade-card>span:nth-child(2){font-size:15px;font-weight:750}
