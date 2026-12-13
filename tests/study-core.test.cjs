@@ -16,12 +16,12 @@ console.log('PASS: app bootstrap render and initial persistence smoke test');
 
 const sql=fs.readFileSync(require('node:path').join(__dirname,'../supabase/migrations/20261213000200_study_core.sql'),'utf8');
 for (const table of ['study_tracks','study_track_subjects','study_tasks','study_exams','study_sessions','study_ai_suggestions']) {
-  assert.match(sql,new RegExp('create table if not exists public\\.'+table));
+  assert.ok(sql.includes('create table if not exists public.'+table));
 }
-assert.equal((sql.match(/foreign key\\(track_subject_id,user_id,track_id\\)/g)||[]).length,3);
-assert.match(sql,/unique\\(id,user_id,track_id\\)/);
-assert.match(sql,/\\(select auth\\.uid\\(\\)\\) = user_id/);
-assert.match(sql,/grant select, insert, update, delete/);
-assert.doesNotMatch(sql,/to anon/i);
-assert.match(sql,/from pg_policies/);
+assert.equal(sql.split('foreign key(track_subject_id,user_id,track_id)').length-1,3);
+assert.ok(sql.includes('unique(id,user_id,track_id)'));
+assert.ok(sql.includes('(select auth.uid()) = user_id'));
+assert.ok(sql.includes('grant select, insert, update, delete'));
+assert.ok(!sql.toLowerCase().includes('to anon'));
+assert.ok(sql.includes('from pg_policies'));
 console.log('PASS: migration static safety checks (tables, ownership, same-track FK, grants, idempotent policies)');
