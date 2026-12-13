@@ -22,9 +22,24 @@ const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
 let activeSubject=null,activeGrade=null,activeChapter=0,toastTimer;
 const gradesBySubject={math:[7,8,9],physics:[7,8,9,10],biology:[7,8,9],chemistry:[7,8,9],geology:[7,8,9]};
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
+let browseMode="subject";
+function setBrowseMode(mode){browseMode=mode;$("[data-browse-mode]").forEach(b=>{const active=b.dataset.browseMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});renderSubjects()}
 function renderSubjects(){
-$("#subjectGrid").innerHTML=subjects.map(s=>{const count=s.courses.length+(state.customCourses||[]).filter(c=>c.subjectId===s.id).length;return `<button class="subject-card" type="button" data-subject="${s.id}" style="--accent:${s.color}"><span class="subject-symbol">${s.symbol}</span><h3>${s.name}</h3><p>${s.desc}</p><small>${fa(count)} دورهٔ آموزشی</small><span class="arrow">←</span></button>`}).join("");
+const grid=$("#subjectGrid");
+if(browseMode==="grade"){
+const grades=[...new Set(Object.values(gradesBySubject).flat())].sort((a,b)=>a-b);
+grid.classList.add("grade-mode-grid");
+grid.innerHTML=grades.map(grade=>'<button class="grade-card" type="button" data-grade-all="'+grade+'" style="--accent:var(--blue)"><span class="grade-number">'+fa(grade)+'</span><span>پایهٔ '+fa(grade)+'</span><small>'+fa(subjects.filter(s=>(gradesBySubject[s.id]||[]).includes(grade)).length)+' رشتهٔ فعال</small><b>←</b></button>').join("");
+}else{
+grid.classList.remove("grade-mode-grid");
+grid.innerHTML=subjects.map(s=>{const count=s.courses.length+(state.customCourses||[]).filter(c=>c.subjectId===s.id).length;return '<button class="subject-card" type="button" data-subject="'+s.id+'" style="--accent:'+s.color+'"><span class="subject-symbol">'+s.symbol+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><small>'+fa(count)+' دورهٔ آموزشی</small><span class="arrow">←</span></button>'}).join("");
+}
 $("#courseCount").textContent=fa(allCourses().length);
+}
+function browseAllByGrade(grade){
+const n=Number(grade);const available=subjects.filter(s=>(gradesBySubject[s.id]||[]).includes(n));
+const sections=available.map(s=>{const courses=allCourses().filter(c=>c.subjectId===s.id&&(!Array.isArray(c.grades)||c.grades.includes(n)));const cards=courses.map(c=>'<article class="course-card"><span class="tag">'+esc(c.level||"مقدماتی")+' · نمونهٔ آموزشی</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.desc||"دورهٔ آموزشی")+'</p><button data-open-course="'+c.id+'">مشاهدهٔ سرفصل‌ها ←</button></article>').join("");return '<section class="grade-subject-block" style="--accent:'+s.color+'"><div class="grade-subject-heading"><span>'+s.symbol+'</span><div><h3>'+s.name+'</h3><small>'+fa(courses.length)+' دوره</small></div></div><div class="course-grid">'+(cards||'<p class="empty-state">هنوز دوره‌ای برای این رشته در این پایه ثبت نشده است.</p>')+'</div></section>'}).join("");
+openModal("پایهٔ "+fa(n),'<p class="notice">رشته‌ها و دوره‌های فعال پایهٔ '+fa(n)+' در این بخش نمایش داده می‌شوند.</p>'+(sections||'<p class="empty-state">برای این پایه رشته‌ای فعال نیست.</p>'),"GRADE / "+fa(n));
 }
 function stats(){
 const total=allCourses().reduce((n,c)=>n+c.chapters.reduce((m,ch)=>m+ch.lessons.length,0),0);
@@ -118,6 +133,8 @@ openModal("گزارش پیشرفت",`<div class="stats-grid"><article class="sta
 document.addEventListener("click",e=>{
 const editorAction=e.target.closest("#newCourse, #addChapter, #addLesson");
 if(editorAction){const courseId=$("#modalTitle").dataset.course;if(editorAction.id==="newCourse")createCourseForm();else if(editorAction.id==="addChapter")addChapterForm(courseId);else if(editorAction.id==="addLesson")addLessonForm(courseId);return}
+const mode=e.target.closest("[data-browse-mode]");if(mode){setBrowseMode(mode.dataset.browseMode);return}
+const allGrade=e.target.closest("[data-grade-all]");if(allGrade){browseAllByGrade(allGrade.dataset.gradeAll);return}
 const subject=e.target.closest("[data-subject]");if(subject){browseSubject(subject.dataset.subject);return}
 const grade=e.target.closest("[data-grade]");if(grade){browseGrade(grade.dataset.grade);return}
 const open=e.target.closest("[data-open-course]");if(open){openCourse(open.dataset.openCourse);return}
