@@ -29,7 +29,7 @@ create table if not exists public.study_exams (
   starts_at timestamptz, result jsonb not null default '{}'::jsonb check(jsonb_typeof(result)='object'),
   created_at timestamptz not null default now(),
   foreign key(track_id,user_id) references public.study_tracks(id,user_id) on delete cascade,
-  foreign key(track_subject_id,user_id) references public.study_track_subjects(id,user_id) on delete set null (track_subject_id)
+  foreign key(track_subject_id,user_id,track_id) references public.study_track_subjects(id,user_id,track_id) on delete set null (track_subject_id)
 );
 create table if not exists public.study_sessions (
   id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
@@ -38,7 +38,7 @@ create table if not exists public.study_sessions (
   pages_count integer not null default 0 check(pages_count>=0), note text,
   created_at timestamptz not null default now(),
   foreign key(track_id,user_id) references public.study_tracks(id,user_id) on delete cascade,
-  foreign key(track_subject_id,user_id) references public.study_track_subjects(id,user_id) on delete set null (track_subject_id)
+  foreign key(track_subject_id,user_id,track_id) references public.study_track_subjects(id,user_id,track_id) on delete set null (track_subject_id)
 );
 create table if not exists public.study_ai_suggestions (
   id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
