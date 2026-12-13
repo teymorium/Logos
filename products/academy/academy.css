@@ -24,3 +24,15 @@ html[data-theme="light"]{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--surfac
 .grade-card>b{position:absolute;left:16px;bottom:16px;color:var(--accent);font-size:18px}
 @media(max-width:640px){.grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grade-card{min-height:120px;padding:14px}}
 @media(prefers-reduced-motion:reduce){.grade-card{transition:none}.grade-card:hover{transform:none}}
+
+/* Academy browse mode switch and grade-first discovery */
+.browse-switch{display:inline-flex;gap:5px;padding:5px;margin:0 0 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);}
+.browse-mode{border:0;border-radius:10px;padding:9px 18px;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s;}
+.browse-mode.active{background:var(--surface2);color:var(--text);box-shadow:0 3px 12px rgba(0,0,0,.08);}
+.grade-mode-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+.grade-mode-grid .grade-card{min-height:145px;}
+.grade-subject-block{margin:18px 0 26px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface);}
+.grade-subject-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.grade-subject-heading>span{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--accent) 16%,var(--surface2));color:var(--accent);font-size:23px;}
+.grade-subject-heading h3{margin:0;font-size:16px;}.grade-subject-heading small{color:var(--muted);font-size:11px;}
+@media(max-width:600px){.browse-switch{width:100%;}.browse-mode{flex:1;padding:9px 8px}.grade-subject-block{padding:12px}}
