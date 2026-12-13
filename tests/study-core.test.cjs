@@ -13,3 +13,15 @@ const fakeRoot={innerHTML:'',addEventListener(){}};const store=new Map();const f
 const context={window:fakeWindow,document:fakeDocument,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},console,alert(){},FormData:function(){},Date,Math,JSON,Object,String,Number,Array,Map};vm.runInNewContext(appSource,context,{timeout:1000});
 assert.match(fakeRoot.innerHTML,/فضای یادگیری تو/);assert.match(fakeRoot.innerHTML,/مسیرهای تحصیلی/);assert.ok(store.has('logostik.planner.v1'));
 console.log('PASS: app bootstrap render and initial persistence smoke test');
+
+const sql=fs.readFileSync(require('node:path').join(__dirname,'../supabase/migrations/20261213000200_study_core.sql'),'utf8');
+for (const table of ['study_tracks','study_track_subjects','study_tasks','study_exams','study_sessions','study_ai_suggestions']) {
+  assert.match(sql,new RegExp('create table if not exists public\\.'+table));
+}
+assert.equal((sql.match(/foreign key\\(track_subject_id,user_id,track_id\\)/g)||[]).length,3);
+assert.match(sql,/unique\\(id,user_id,track_id\\)/);
+assert.match(sql,/\\(select auth\\.uid\\(\\)\\) = user_id/);
+assert.match(sql,/grant select, insert, update, delete/);
+assert.doesNotMatch(sql,/to anon/i);
+assert.match(sql,/from pg_policies/);
+console.log('PASS: migration static safety checks (tables, ownership, same-track FK, grants, idempotent policies)');
