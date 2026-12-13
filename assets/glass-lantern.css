@@ -1,0 +1,444 @@
+/* LOGOStik shared glass system + lightweight pointer lantern.
+   Applied consistently to the home, Academy, Planner and account routes. */
+:root {
+  --logostik-glass-dark: rgba(17, 28, 47, .60);
+  --logostik-glass-light: rgba(248, 251, 255, .68);
+}
+
+/* Quiet glass body: retain each page's existing gradients and layout. */
+:is(
+  .site-header,
+  .menu-shell,
+  .menu-visual,
+  .manifesto,
+  .detail-tile,
+  .ecosystem-card,
+  .ecosystem-foot,
+  .status-layout,
+  .identity-card,
+  .account-profile-menu,
+  .account-menu-panel,
+  .topbar,
+  .panel,
+  .subject-card,
+  .grade-card,
+  .grade-subject-block,
+  .course-card,
+  .journey-card,
+  .stat-card,
+  .role-tool,
+  .continue-item,
+  .course-layout,
+  .chapter-list,
+  .lesson-content,
+  .video-placeholder,
+  .quiz-question,
+  .notice,
+  .quick-panel,
+  .modal,
+  .app-header,
+  .sidebar,
+  .list-row,
+  .ring-stat,
+  .empty-state,
+  .form-panel,
+  .account-card,
+  .goal-card,
+  .habit-row,
+  .settings-card,
+  .onboarding-card,
+  .quick-dialog,
+  .more-tile,
+  .conditional-block,
+  .privacy-note,
+  .auth-card,
+  .verify-panel,
+  .setup-banner,
+  .account-hero,
+  .identity-grid > div,
+  .review-list,
+  .role-option,
+  .role-chip,
+  .role-item,
+  .identity-row,
+  .account-nav a,
+  .product-links a,
+  .admin-summary,
+  .admin-account-row,
+  .field input,
+  .field select,
+  .field textarea,
+  .control,
+  .button-quiet,
+  .icon-button,
+  .secondary-button,
+  .google-button
+) {
+  background-color: var(--logostik-glass-dark);
+  border-color: rgba(178, 202, 233, .18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .105),
+    inset 0 0 0 1px rgba(255, 255, 255, .025),
+    0 14px 36px rgba(0, 0, 0, .13);
+  -webkit-backdrop-filter: blur(10px) saturate(128%);
+  backdrop-filter: blur(10px) saturate(128%);
+}
+
+html[data-theme="light"] :is(
+  .site-header,
+  .menu-shell,
+  .menu-visual,
+  .manifesto,
+  .detail-tile,
+  .ecosystem-card,
+  .ecosystem-foot,
+  .status-layout,
+  .identity-card,
+  .account-profile-menu,
+  .account-menu-panel,
+  .topbar,
+  .panel,
+  .subject-card,
+  .grade-card,
+  .grade-subject-block,
+  .course-card,
+  .journey-card,
+  .stat-card,
+  .role-tool,
+  .continue-item,
+  .course-layout,
+  .chapter-list,
+  .lesson-content,
+  .video-placeholder,
+  .quiz-question,
+  .notice,
+  .quick-panel,
+  .modal,
+  .app-header,
+  .sidebar,
+  .list-row,
+  .ring-stat,
+  .empty-state,
+  .form-panel,
+  .account-card,
+  .goal-card,
+  .habit-row,
+  .settings-card,
+  .onboarding-card,
+  .quick-dialog,
+  .more-tile,
+  .conditional-block,
+  .privacy-note,
+  .auth-card,
+  .verify-panel,
+  .setup-banner,
+  .account-hero,
+  .identity-grid > div,
+  .review-list,
+  .role-option,
+  .role-chip,
+  .role-item,
+  .identity-row,
+  .account-nav a,
+  .product-links a,
+  .admin-summary,
+  .admin-account-row,
+  .field input,
+  .field select,
+  .field textarea,
+  .control,
+  .button-quiet,
+  .icon-button,
+  .secondary-button,
+  .google-button
+) {
+  background-color: var(--logostik-glass-light);
+  border-color: rgba(81, 105, 143, .17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .88),
+    inset 0 0 0 1px rgba(255, 255, 255, .32),
+    0 13px 32px rgba(35, 53, 83, .075);
+}
+
+/* Active surface receives a soft warm edge reflection, not a hard neon ring. */
+:is(
+  .site-header,
+  .menu-shell,
+  .menu-visual,
+  .manifesto,
+  .detail-tile,
+  .ecosystem-card,
+  .ecosystem-foot,
+  .status-layout,
+  .identity-card,
+  .account-profile-menu,
+  .account-menu-panel,
+  .topbar,
+  .panel,
+  .subject-card,
+  .grade-card,
+  .grade-subject-block,
+  .course-card,
+  .journey-card,
+  .stat-card,
+  .role-tool,
+  .continue-item,
+  .course-layout,
+  .chapter-list,
+  .lesson-content,
+  .video-placeholder,
+  .quiz-question,
+  .notice,
+  .quick-panel,
+  .modal,
+  .app-header,
+  .sidebar,
+  .list-row,
+  .ring-stat,
+  .empty-state,
+  .form-panel,
+  .account-card,
+  .goal-card,
+  .habit-row,
+  .settings-card,
+  .onboarding-card,
+  .quick-dialog,
+  .more-tile,
+  .conditional-block,
+  .privacy-note,
+  .auth-card,
+  .verify-panel,
+  .setup-banner,
+  .account-hero,
+  .identity-grid > div,
+  .review-list,
+  .role-option,
+  .role-chip,
+  .role-item,
+  .identity-row,
+  .account-nav a,
+  .product-links a,
+  .admin-summary,
+  .admin-account-row,
+  .field input,
+  .field select,
+  .field textarea,
+  .control,
+  .button-quiet,
+  .icon-button,
+  .secondary-button,
+  .google-button
+).is-lantern-lit {
+  border-color: rgba(255, 226, 184, .48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 220, .28),
+    inset 0 0 28px rgba(255, 225, 180, .065),
+    0 15px 38px rgba(0, 0, 0, .16);
+}
+
+html[data-theme="light"] :is(
+  .site-header,
+  .menu-shell,
+  .menu-visual,
+  .manifesto,
+  .detail-tile,
+  .ecosystem-card,
+  .ecosystem-foot,
+  .status-layout,
+  .identity-card,
+  .account-profile-menu,
+  .account-menu-panel,
+  .topbar,
+  .panel,
+  .subject-card,
+  .grade-card,
+  .grade-subject-block,
+  .course-card,
+  .journey-card,
+  .stat-card,
+  .role-tool,
+  .continue-item,
+  .course-layout,
+  .chapter-list,
+  .lesson-content,
+  .video-placeholder,
+  .quiz-question,
+  .notice,
+  .quick-panel,
+  .modal,
+  .app-header,
+  .sidebar,
+  .list-row,
+  .ring-stat,
+  .empty-state,
+  .form-panel,
+  .account-card,
+  .goal-card,
+  .habit-row,
+  .settings-card,
+  .onboarding-card,
+  .quick-dialog,
+  .more-tile,
+  .conditional-block,
+  .privacy-note,
+  .auth-card,
+  .verify-panel,
+  .setup-banner,
+  .account-hero,
+  .identity-grid > div,
+  .review-list,
+  .role-option,
+  .role-chip,
+  .role-item,
+  .identity-row,
+  .account-nav a,
+  .product-links a,
+  .admin-summary,
+  .admin-account-row,
+  .field input,
+  .field select,
+  .field textarea,
+  .control,
+  .button-quiet,
+  .icon-button,
+  .secondary-button,
+  .google-button
+).is-lantern-lit {
+  border-color: rgba(161, 125, 65, .34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 0 26px rgba(255, 221, 163, .19),
+    0 14px 34px rgba(54, 71, 102, .10);
+}
+
+/* One reusable spotlight follows the pointer and is clipped to the active glass surface. */
+.glass-lantern-beam {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  z-index: 2147483000;
+  pointer-events: none;
+  border: 1px solid rgba(255, 233, 198, .24);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse 28% 42% at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 242, 211, .30) 0%,
+      rgba(255, 226, 185, .16) 27%,
+      rgba(145, 198, 255, .085) 52%,
+      transparent 78%
+    );
+  box-shadow: inset 0 0 30px rgba(255, 226, 184, .06);
+  mix-blend-mode: screen;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-200vw, -200vh, 0);
+  transform-origin: top left;
+  transition: opacity .18s ease, visibility .18s ease;
+  will-change: transform;
+  contain: strict;
+}
+
+.glass-lantern-beam.is-visible {
+  opacity: .92;
+  visibility: visible;
+}
+
+html[data-theme="light"] .glass-lantern-beam {
+  border-color: rgba(151, 119, 66, .20);
+  background:
+    radial-gradient(
+      ellipse 28% 42% at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 225, 174, .38) 0%,
+      rgba(255, 235, 204, .22) 28%,
+      rgba(149, 188, 229, .11) 54%,
+      transparent 78%
+    );
+  box-shadow: inset 0 0 28px rgba(255, 225, 178, .08);
+  mix-blend-mode: soft-light;
+}
+
+/* Keep the visual treatment light on smaller devices. */
+@media (max-width: 720px) {
+  :is(
+    .site-header,
+  .menu-shell,
+  .menu-visual,
+  .manifesto,
+  .detail-tile,
+  .ecosystem-card,
+  .ecosystem-foot,
+  .status-layout,
+  .identity-card,
+  .account-profile-menu,
+  .account-menu-panel,
+  .topbar,
+  .panel,
+  .subject-card,
+  .grade-card,
+  .grade-subject-block,
+  .course-card,
+  .journey-card,
+  .stat-card,
+  .role-tool,
+  .continue-item,
+  .course-layout,
+  .chapter-list,
+  .lesson-content,
+  .video-placeholder,
+  .quiz-question,
+  .notice,
+  .quick-panel,
+  .modal,
+  .app-header,
+  .sidebar,
+  .list-row,
+  .ring-stat,
+  .empty-state,
+  .form-panel,
+  .account-card,
+  .goal-card,
+  .habit-row,
+  .settings-card,
+  .onboarding-card,
+  .quick-dialog,
+  .more-tile,
+  .conditional-block,
+  .privacy-note,
+  .auth-card,
+  .verify-panel,
+  .setup-banner,
+  .account-hero,
+  .identity-grid > div,
+  .review-list,
+  .role-option,
+  .role-chip,
+  .role-item,
+  .identity-row,
+  .account-nav a,
+  .product-links a,
+  .admin-summary,
+  .admin-account-row,
+  .field input,
+  .field select,
+  .field textarea,
+  .control,
+  .button-quiet,
+  .icon-button,
+  .secondary-button,
+  .google-button
+  ) {
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+    backdrop-filter: blur(6px) saturate(120%);
+  }
+  .glass-lantern-beam { display: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .glass-lantern-beam { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-lantern-beam { transition: none; }
+}
