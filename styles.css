@@ -1670,3 +1670,124 @@ html[data-theme="light"] .account-register{
 .account-profile-menu button[data-header-signout]{color:#df7777}
 @media(max-width:700px){.account-avatar-trigger{width:39px;height:39px;min-width:39px}}
 @media(max-width:390px){.account-avatar-trigger{width:36px;height:36px;min-width:36px}}
+
+
+/* LOGOStik chromatic highlights — restrained glass accents, no extra animation. */
+:root {
+  --accent-cyan: #55E6D2;
+  --accent-violet: #A78BFA;
+  --accent-ice: #8BCBFF;
+  --accent-coral: #FF8F9C;
+  --accent-lime: #B7E58A;
+  --accent-cyan-soft: rgba(85,230,210,.13);
+  --accent-violet-soft: rgba(167,139,250,.13);
+  --accent-ice-soft: rgba(139,203,255,.13);
+}
+html[data-theme="light"] {
+  --accent-cyan: #087F78;
+  --accent-violet: #7350C8;
+  --accent-ice: #286BA8;
+  --accent-coral: #C84F68;
+  --accent-lime: #527E25;
+  --accent-cyan-soft: rgba(8,127,120,.09);
+  --accent-violet-soft: rgba(115,80,200,.09);
+  --accent-ice-soft: rgba(40,107,168,.09);
+}
+
+/* A little more color in the hero, while keeping the original gold identity. */
+.hero::before {
+  background:
+    radial-gradient(ellipse at 72% 44%, rgba(85,230,210,.12), transparent 42%),
+    radial-gradient(ellipse at 28% 52%, rgba(167,139,250,.11), transparent 48%),
+    radial-gradient(ellipse, rgba(91,119,195,.08), transparent 70%);
+}
+.hero h1 .accent {
+  color: var(--gold-soft);
+  background: linear-gradient(100deg, var(--gold-soft) 4%, var(--accent-cyan) 54%, var(--accent-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.eyebrow { color: var(--accent-cyan); }
+.eyebrow::before { background: linear-gradient(90deg,var(--accent-cyan),var(--accent-violet)); }
+.section-kicker { color: var(--accent-violet); }
+.section-kicker::before { background: linear-gradient(90deg,var(--accent-violet),var(--accent-cyan)); }
+.section-index {
+  color: color-mix(in srgb,var(--accent-ice) 56%,transparent);
+  text-shadow: 0 0 28px color-mix(in srgb,var(--accent-violet) 18%,transparent);
+}
+
+/* Cards get distinct, quiet accent identities instead of one repeated blue/gold. */
+.ecosystem-card { --card-accent: var(--accent-ice); }
+.ecosystem-card:nth-child(6n + 1) { --card-accent: var(--gold); }
+.ecosystem-card:nth-child(6n + 2) { --card-accent: var(--accent-cyan); }
+.ecosystem-card:nth-child(6n + 3) { --card-accent: var(--accent-violet); }
+.ecosystem-card:nth-child(6n + 4) { --card-accent: var(--accent-ice); }
+.ecosystem-card:nth-child(6n + 5) { --card-accent: var(--accent-coral); }
+.ecosystem-card:nth-child(6n + 6) { --card-accent: var(--accent-lime); }
+.ecosystem-card::before {
+  opacity: .34;
+  background:
+    radial-gradient(260px circle at var(--card-x) var(--card-y), color-mix(in srgb,var(--card-accent) 17%,transparent), transparent 68%);
+}
+.ecosystem-card::after {
+  background: linear-gradient(180deg,transparent,var(--card-accent),transparent);
+  opacity: .82;
+  width: 3px;
+}
+.ecosystem-card:hover,
+.ecosystem-card:focus-visible {
+  border-color: color-mix(in srgb,var(--card-accent) 55%,var(--line-strong));
+  box-shadow: 0 16px 42px color-mix(in srgb,var(--card-accent) 9%,transparent);
+}
+.ecosystem-card .card-number { color: color-mix(in srgb,var(--card-accent) 78%,var(--muted)); }
+.ecosystem-card .card-icon,
+.ecosystem-card .card-icon.is-gold,
+.ecosystem-card .card-icon.is-blue {
+  color: var(--card-accent);
+  border-color: color-mix(in srgb,var(--card-accent) 34%,var(--line));
+  background: color-mix(in srgb,var(--card-accent) 11%,transparent);
+}
+.ecosystem-card .card-bottom span:last-child { color: var(--card-accent); }
+.ecosystem-card .status::before { background: var(--card-accent); box-shadow: 0 0 10px color-mix(in srgb,var(--card-accent) 42%,transparent); }
+.ecosystem-card .status { border-color: color-mix(in srgb,var(--card-accent) 22%,var(--line)); }
+html[data-theme="light"] .ecosystem-card {
+  background: linear-gradient(145deg,#fff,color-mix(in srgb,var(--card-accent) 3%,#f5f7fc));
+}
+html[data-theme="light"] .ecosystem-card:hover,
+html[data-theme="light"] .ecosystem-card:focus-visible {
+  box-shadow: 0 14px 34px color-mix(in srgb,var(--card-accent) 12%,transparent);
+}
+
+/* Colored glass details on the primary actions and navigation controls. */
+.button-primary {
+  background: linear-gradient(112deg,var(--gold),#f5d28c 48%,color-mix(in srgb,var(--accent-cyan) 28%,var(--gold)));
+}
+.button-secondary:hover,
+.theme-toggle:hover {
+  border-color: color-mix(in srgb,var(--accent-cyan) 58%,var(--line-strong));
+  box-shadow: 0 7px 22px var(--accent-cyan-soft);
+}
+.theme-toggle-icon { color: var(--accent-cyan); }
+.brand-tik { text-shadow: 0 0 16px rgba(242,184,75,.2), 0 0 24px var(--accent-violet-soft); }
+.account-avatar-trigger:hover { box-shadow: 0 0 0 4px var(--accent-cyan-soft),0 7px 22px rgba(0,0,0,.14); }
+.account-profile-menu { border-color: color-mix(in srgb,var(--accent-cyan) 28%,var(--line-strong)); }
+
+html[data-theme="light"] .hero::before {
+  background:
+    radial-gradient(ellipse at 72% 44%, rgba(8,127,120,.10), transparent 42%),
+    radial-gradient(ellipse at 28% 52%, rgba(115,80,200,.09), transparent 48%),
+    radial-gradient(ellipse, rgba(91,119,195,.07), transparent 70%);
+}
+html[data-theme="light"] .section-index { color: color-mix(in srgb,var(--accent-ice) 48%,transparent); }
+
+@media (max-width:700px) {
+  .hero::before { opacity: .7; }
+  .ecosystem-card::before { opacity: .2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-card,.button-primary,.button-secondary,.theme-toggle,.account-avatar-trigger {
+    transition: none !important;
+  }
+}
