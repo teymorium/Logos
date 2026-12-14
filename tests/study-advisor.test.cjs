@@ -54,7 +54,7 @@ assert.throws(()=>core.applySuggestion(state,proposals[0].id,false));
 core.applySuggestion(state,proposals[0].id,true);
 assert.equal(state.sessions.length,1);
 assert.equal(state.sessions[0].status,'planned');
-assert.equal(proposals[0].status,'applied');
+assert.equal(state.suggestions[0].status,'applied');
 assert.equal(state.history.length,1);
 
 const multi=core.blank();
