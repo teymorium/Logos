@@ -19,7 +19,7 @@
       base.profile=raw.profile||null;
       base.tracks=safeArray(raw.tracks);
       base.activeTrackId=raw.activeTrackId||null;
-      base.subjects=safeArray(raw.subjects);
+      base.subjects=safeArray(raw.subjects).map(s=>Object.assign({},s,{weeklyTargetMinutes:s.weeklyTargetMinutes!=null?Number(s.weeklyTargetMinutes)||0:Math.round((Number(s.weeklyTarget)||0)*60)}));
       base.tasks=safeArray(raw.tasks).map(t=>Object.assign({status:'open',priority:'normal',estimatedMinutes:45},t));
       base.exams=safeArray(raw.exams);
       base.sessions=safeArray(raw.sessions).map(s=>Object.assign({status:'completed'},s));
@@ -41,7 +41,7 @@
       base.tracks.push(track);base.activeTrackId=track.id;
       const byName=new Map();
       oldSubjects.forEach(s=>{
-        const item={id:uid(),trackId:track.id,name:String(s.name||'درس منتقل‌شده'),weeklyTargetMinutes:Math.max(0,Number(s.weeklyTarget||s.weeklyTargetMinutes||0)*60),priority:'normal',currentLevel:3,targetLevel:4,createdAt:s.createdAt||new Date().toISOString(),legacyId:s.id||null};
+        const item={id:uid(),trackId:track.id,name:String(s.name||'درس منتقل‌شده'),weeklyTargetMinutes:Math.max(0,s.weeklyTargetMinutes!=null?Number(s.weeklyTargetMinutes)||0:(Number(s.weeklyTarget)||0)*60),priority:'normal',currentLevel:3,targetLevel:4,createdAt:s.createdAt||new Date().toISOString(),legacyId:s.id||null};
         base.subjects.push(item);byName.set(item.name.toLocaleLowerCase(),item.id);
       });
       oldAssignments.forEach(a=>base.tasks.push({id:uid(),trackId:track.id,subjectId:byName.get(String(a.subject||'').toLocaleLowerCase())||null,title:String(a.title||'تکلیف منتقل‌شده'),dueAt:a.date||null,status:a.done?'completed':'open',priority:'normal',estimatedMinutes:45,legacyId:a.id||null}));
@@ -89,6 +89,7 @@
       }
     });
     target.status='applied';target.appliedAt=new Date().toISOString();
+    next.suggestions.filter(s=>s.status==='pending'&&s.id!==id).forEach(s=>{s.baseSnapshot=snapshot(next);});
     next.history.push({id:uid(),suggestionId:id,action:'advisor_suggestion_applied',createdAt:target.appliedAt,summary:target.preview});
     Object.keys(state).forEach(k=>delete state[k]);
     Object.assign(state,next);
@@ -104,7 +105,7 @@
     const proposals=[];
     const tracks=state.tracks.filter(t=>t.status!=='archived'&&t.status!=='completed');
     tracks.forEach(track=>{
-      const subjects=state.subjects.filter(s=>s.trackId===track.id);
+      const subjects=state.subjects.filter(s=>s.trackId===track.id&&!s.archived);
       const openTasks=state.tasks.filter(t=>t.trackId===track.id&&t.status!=='completed'&&t.status!=='cancelled'&&t.subjectId&&t.dueAt).sort((a,b)=>String(a.dueAt).localeCompare(String(b.dueAt)));
       openTasks.forEach(task=>{
         if(proposals.length>=3)return;
