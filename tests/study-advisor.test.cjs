@@ -97,7 +97,7 @@ const plannerHtml=fs.readFileSync(path.join(__dirname,'../products/planner/index
 const homeHtml=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../products/planner/manifest.webmanifest'),'utf8'));
 assert.match(plannerHtml,/study\/study-core\.js/);
-assert.match(plannerHtml,/data-entry="\.\.\/study\/study-app\.js"/);
+assert.match(plannerHtml,/data-entry="\.\/study\/study-app\.js"/);
 assert.match(plannerHtml,/study\/study\.css/);
 assert.match(homeHtml,/مشاور تحصیلی و برنامه‌ریز یادگیری/);
 assert.equal(manifest.short_name,'LOGOStik Study');
