@@ -1,0 +1,27 @@
+name: LOGOStik Study Advisor Tests
+
+on:
+  push:
+    branches:
+      - feature/logostik-study-advisor
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  study-advisor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check products/planner/study/study-core.js
+          node --check products/planner/study/study-app.js
+          node --check tests/study-advisor.test.cjs
+      - name: Run Study advisor tests
+        run: node tests/study-advisor.test.cjs
