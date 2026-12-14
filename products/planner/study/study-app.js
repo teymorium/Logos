@@ -32,7 +32,7 @@
   function faNum(value){return new Intl.NumberFormat('fa-IR').format(Number(value)||0);}
   function hours(mins){return (Math.round((Number(mins)||0)/6)/10).toLocaleString('fa-IR')+' ساعت';}
   function activeTrack(){return state.tracks.find(t=>t.id===state.activeTrackId)||state.tracks.find(t=>t.status!=='archived')||null;}
-  function subjectsFor(trackId){return state.subjects.filter(s=>s.trackId===trackId);}
+  function subjectsFor(trackId){return state.subjects.filter(s=>s.trackId===trackId&&!s.archived);}
   function subjectName(id){const s=state.subjects.find(x=>x.id===id);return s?s.name:'درس عمومی';}
   function selectSubjects(trackId,selected,includeGeneral){
     const list=subjectsFor(trackId);
@@ -90,7 +90,7 @@
       '<div class="content-grid">'+panel('کارهای نزدیک','اولویت‌های ثبت‌شده بر اساس مهلت',tasksHtml||empty('هنوز تکلیفی ثبت نشده','از بخش تکالیف، کارهای درسی و مهلت آن‌ها را وارد کن.'),btn('افزودن تکلیف','go-tasks'))+
       panel('برنامهٔ امروز','جلسه‌هایی که برای امروز در نظر گرفته‌ای',sessionsHtml||empty('برای امروز جلسه‌ای نداری','از بخش برنامه، یک جلسهٔ مطالعه ثبت کن.'),btn('دیدن برنامه','go-plan'))+
       panel('آزمون‌های پیش‌رو','برای نزدیک‌شدن به تاریخ آزمون آماده شو',examsHtml||empty('آزمونی ثبت نشده','تاریخ آزمون‌ها را اضافه کن تا مشاور بتواند اولویت‌بندی کند.'),btn('ثبت آزمون','go-tasks'))+
-      panel('پیشنهاد بعدی','از داده‌های واقعی خودت برای دریافت راهنمایی استفاده کن','<p class="muted">مشاور می‌تواند مهلت تکالیف، آزمون‌ها و سطحی را که برای هر درس ثبت کرده‌ای بررسی کند؛ هیچ تغییری خودکار اعمال نمی‌شود.</p>'+btn('رفتن به مشاور تحصیلی','go-advisor','class="btn btn-primary"'))+'</div>';
+      panel('پیشنهاد بعدی','از داده‌های واقعی خودت برای دریافت راهنمایی استفاده کن','<p class="muted">مشاور می‌تواند مهلت تکالیف، آزمون‌ها و سطحی را که برای هر درس ثبت کرده‌ای بررسی کند؛ هیچ تغییری خودکار اعمال نمی‌شود.</p>'+btn('رفتن به مشاور تحصیلی','go-advisor','','btn-primary'))+'</div>';
   }
   function renderTracks(){
     const active=activeTrack();
